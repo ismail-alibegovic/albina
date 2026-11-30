@@ -68,10 +68,10 @@ export default function Distribution({ showTitle = true }: { showTitle?: boolean
           </p>
         </div>
 
-        <div className="ds-group relative flex min-h-[520px] flex-col items-center justify-end pb-6 lg:col-span-6" aria-hidden>
+        <div className="ds-group relative flex min-h-[380px] flex-col items-center justify-end overflow-hidden pb-6 md:min-h-[520px] lg:col-span-6" aria-hidden>
           <div className="ds-sun absolute bottom-[-34%] left-1/2 aspect-square w-[92%] -translate-x-1/2 rounded-full bg-orange" />
           {ROWS.map((row, r) => (
-            <div key={r} className="ds-row relative flex items-end justify-center" style={{ marginTop: r === 0 ? 0 : "-18%", zIndex: r + 1 }}>
+            <div key={r} className="ds-row relative flex items-end justify-center" style={{ marginTop: r === 0 ? 0 : "-12%", zIndex: r + 1 }}>
               {row.map((s) => {
                 const p = getProduct(s)!;
                 const w = r === 0 ? "17%" : r === 1 ? "14.5%" : "19%";

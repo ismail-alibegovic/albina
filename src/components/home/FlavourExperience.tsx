@@ -58,7 +58,7 @@ export default function FlavourExperience() {
           scenes.forEach((s, i) => {
             if (i === 0) return;
             gsap.set(s.querySelector(".fx-can"), { yPercent: 120, rotate: -30, scale: 0.9 });
-            gsap.set(s.querySelectorAll(".fx-word"), { xPercent: 28, autoAlpha: 0 });
+            gsap.set(s.querySelectorAll(".fx-word"), { yPercent: 45, autoAlpha: 0 });
             gsap.set(s.querySelector(".fx-blob"), { scale: 0.3, rotate: "-=60", autoAlpha: 0 });
             gsap.set(s.querySelectorAll(".fx-art"), { scale: 0, rotate: -90, autoAlpha: 0 });
             gsap.set(s.querySelectorAll(".fx-copy"), { y: 40, autoAlpha: 0 });
@@ -75,13 +75,13 @@ export default function FlavourExperience() {
             tl.to(st, { backgroundColor: fb.color, duration: 0.8, ease: "none" }, at + 0.2)
               // leave
               .to(a.querySelector(".fx-can"), { yPercent: -125, rotate: "+=28", scale: 0.92, duration: 1 }, at)
-              .to(a.querySelectorAll(".fx-word"), { xPercent: -30, autoAlpha: 0, duration: 0.8 }, at)
+              .to(a.querySelectorAll(".fx-word"), { yPercent: -45, autoAlpha: 0, duration: 0.42, ease: "power2.in" }, at)
               .to(a.querySelector(".fx-blob"), { scale: 0.4, rotate: "+=80", autoAlpha: 0, duration: 0.8 }, at)
               .to(a.querySelectorAll(".fx-art"), { y: () => -window.innerHeight * 0.6, rotate: 120, autoAlpha: 0, duration: 0.9, stagger: 0.05 }, at)
               .to(a.querySelectorAll(".fx-copy"), { y: -30, autoAlpha: 0, duration: 0.5 }, at)
               // enter
               .to(b.querySelector(".fx-can"), { yPercent: 0, rotate: POSE[i + 1].rot, scale: 1, duration: 1.1, ease: "power3.out" }, at + 0.25)
-              .to(b.querySelectorAll(".fx-word"), { xPercent: 0, autoAlpha: 1, duration: 0.9, ease: "power3.out" }, at + 0.3)
+              .to(b.querySelectorAll(".fx-word"), { yPercent: 0, autoAlpha: 1, duration: 0.7, ease: "power3.out" }, at + 0.5)
               .to(b.querySelector(".fx-blob"), { scale: 1, rotate: POSE[i + 1].blobRot, autoAlpha: 1, duration: 1, ease: "power3.out" }, at + 0.3)
               .to(b.querySelectorAll(".fx-art"), { scale: 1, rotate: 0, autoAlpha: 1, duration: 1, stagger: 0.07, ease: "back.out(1.3)" }, at + 0.4)
               .to(b.querySelectorAll(".fx-copy"), { y: 0, autoAlpha: 1, duration: 0.6, ease: "power3.out" }, at + 0.7)

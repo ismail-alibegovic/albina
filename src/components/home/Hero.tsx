@@ -92,17 +92,17 @@ export default function Hero() {
       </div>
 
       {/* Oversized headline behind the product */}
-      <h1 id="hero-title" className="reveal-pending h-text display absolute inset-x-0 top-[17svh] z-10 px-[var(--gutter)] text-[clamp(4.6rem,19.5vw,24rem)] md:top-[12svh]">
+      <h1 id="hero-title" className="reveal-pending h-text display absolute inset-x-0 top-[17svh] z-10 px-[var(--gutter)] whitespace-nowrap text-[clamp(4.2rem,21vw,24rem)] md:top-[12svh] md:text-[min(19vw,24rem)]">
         <span className="h-line split-line">
           <span className="split-inner">{lines[0]}</span>
         </span>
-        <span className="h-line split-line text-right">
+        <span className="h-line split-line md:text-right">
           <span className="split-inner">{lines[1]}</span>
         </span>
       </h1>
 
       {/* Product */}
-      <div className="absolute inset-x-0 bottom-[-4svh] z-20 flex justify-center md:bottom-[-6svh]">
+      <div className="absolute inset-x-0 bottom-[-6svh] z-20 flex justify-end pr-[4vw] md:bottom-[-6svh] md:justify-center md:pr-0">
         <div data-depth="0.15" className="h-can">
           <div className="h-float -rotate-[7deg]">
             <Image
@@ -113,7 +113,7 @@ export default function Hero() {
               priority
               fetchPriority="high"
               sizes="(max-width: 768px) 60vw, 34svh"
-              className="product-shadow h-[74svh] w-auto md:h-[88svh]"
+              className="product-shadow h-[64svh] w-auto md:h-[88svh]"
             />
           </div>
         </div>
@@ -134,7 +134,7 @@ export default function Hero() {
 
       {/* Supporting copy */}
       <div className="absolute inset-x-0 bottom-0 z-40 flex flex-col gap-5 px-[var(--gutter)] pb-7 md:flex-row md:items-end md:justify-between md:pb-10">
-        <div className="h-ui max-w-[19rem] md:max-w-xs">
+        <div className="h-ui max-w-[52vw] md:max-w-xs">
           <p className="text-[0.98rem] font-medium leading-snug md:text-lg">{t("lead")}</p>
         </div>
         <button type="button" onClick={onCta} className="h-ui btn self-start md:self-auto">

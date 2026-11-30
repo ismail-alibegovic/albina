@@ -55,7 +55,7 @@ export default function BitterSoda() {
   const tone = { cream: "bg-cream", silver: "bubble-silver", deep: "bg-soda-deep", ring: "border-[0.5vw] border-silver" } as const;
 
   return (
-    <section ref={ref} data-nav="light" className="relative min-h-[110svh] overflow-hidden bg-soda text-cream" aria-labelledby="soda-title">
+    <section ref={ref} data-nav="light" className="relative overflow-hidden bg-soda text-cream md:min-h-[110svh]" aria-labelledby="soda-title">
       <div className="pointer-events-none absolute inset-0" aria-hidden>
         <div className="sd-disc absolute right-[6%] top-1/2 aspect-square w-[min(70vw,82svh)] -translate-y-1/2 rounded-full bg-soda-deep md:right-[10%]" />
         {BUBBLES.map(([l, tp, s, c, sp], i) => (
@@ -65,7 +65,7 @@ export default function BitterSoda() {
         ))}
       </div>
 
-      <div className="relative z-20 grid min-h-[110svh] items-center gap-10 px-[var(--gutter)] py-28 md:grid-cols-12">
+      <div className="relative z-20 grid items-center gap-10 px-[var(--gutter)] py-24 md:min-h-[110svh] md:grid-cols-12 md:py-28">
         <div className="md:col-span-7">
           <p className="eyebrow text-silver">{t("kicker")}</p>
           <h2 id="soda-title" className="sd-title display display-tight mt-4 text-[clamp(5.5rem,22vw,22rem)]">

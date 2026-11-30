@@ -23,7 +23,9 @@ export default function Header() {
   const [ink, setInk] = useState<"dark" | "light">("dark");
   const [compact, setCompact] = useState(false);
   const [open, setOpen] = useState(false);
+  const [hidden, setHidden] = useState(false);
   const raf = useRef(0);
+  const lastY = useRef(0);
 
   useEffect(() => {
     const probe = () => {
@@ -31,7 +33,13 @@ export default function Header() {
       const els = document.elementsFromPoint(window.innerWidth / 2, 36);
       const host = els.map((e) => e.closest<HTMLElement>("[data-nav]")).find(Boolean);
       setInk(host?.dataset.nav === "light" ? "light" : "dark");
-      setCompact(window.scrollY > 40);
+      const y = window.scrollY;
+      setCompact(y > 40);
+      // Step out of the way while reading downwards; come back on any upward scroll.
+      if (Math.abs(y - lastY.current) > 6) {
+        setHidden(y > lastY.current && y > 240);
+        lastY.current = y;
+      }
     };
     const onScroll = () => {
       if (!raf.current) raf.current = requestAnimationFrame(probe);
@@ -61,8 +69,9 @@ export default function Header() {
         {t("skip")}
       </a>
       <header
-        className="fixed inset-x-0 top-0 z-50 transition-[color,padding] duration-500"
-        style={{ color, paddingTop: compact ? 14 : 24, paddingBottom: 14 }}
+        className="fixed inset-x-0 top-0 z-50 transition-[color,padding,transform] duration-500 ease-[var(--ease-out-soft)]"
+        style={{ color, paddingTop: compact ? 14 : 24, paddingBottom: 14, transform: hidden && !open ? "translateY(-110%)" : "none" }}
+        onFocusCapture={() => setHidden(false)}
       >
         <div className="flex items-center justify-between gap-6 px-[var(--gutter)]">
           <Link href="/" className="block shrink-0" aria-label="Albina — home">

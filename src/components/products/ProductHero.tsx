@@ -13,7 +13,9 @@ export default function ProductHero({ product: p }: { product: Product }) {
   const locale = useLocale() as "en" | "bs";
   const f = flavours[p.flavour];
   const ref = useRef<HTMLElement>(null);
-  const words = p.packName.split(/\s+/);
+  // Line breaks follow the packaging artwork ("SOUR CHERRY / & APPLE", "BITTER / SODA").
+  const words =
+    p.packName === "SOUR CHERRY & APPLE" ? ["SOUR CHERRY", "& APPLE"] : p.packName === "BITTER SODA" ? ["BITTER", "SODA"] : [p.packName];
   const longest = Math.max(...words.map((w) => w.length));
   const size = `min(${(92 / (longest * 0.56)).toFixed(2)}vw, ${words.length > 1 ? 30 : 46}svh)`;
   const tilt = p.family === "junior" ? -5 : p.family === "carton" ? 6 : -8;

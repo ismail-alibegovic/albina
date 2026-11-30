@@ -100,7 +100,7 @@ export default function ProductExplorer({
         {/* Fills the rest of the last row: a closing call to action for trade visitors */}
         <li className="relative min-h-[220px] grow basis-1/2 md:basis-1/3 xl:basis-1/4">
           <Link href="/partners" className="group flex h-full flex-col justify-between bg-ink p-6 text-cream md:p-8">
-            <span className="display text-[clamp(2.2rem,4vw,4.4rem)] transition-transform duration-500 group-hover:-translate-y-1">{t("ctaTitle")}</span>
+            <span className="display text-[clamp(1.9rem,4vw,4.4rem)] transition-transform duration-500 group-hover:-translate-y-1">{t("ctaTitle")}</span>
             <span className="mt-6 flex items-end justify-between gap-4">
               <span className="max-w-[18rem] text-sm leading-snug opacity-85 md:text-base">{t("ctaText")}</span>
               <span aria-hidden className="h-4 w-4 shrink-0 rounded-full bg-leaf transition-transform duration-500 group-hover:scale-150" />
