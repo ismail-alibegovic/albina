@@ -16,13 +16,14 @@ Everything below must be confirmed by Albina / CONTINENTAL Grupa before this con
 
 | Text | Where |
 | --- | --- |
-| "A world of flavour." / "Svijet pun okusa." | Hero headline — proposed campaign line, not an existing Albina slogan |
-| Short flavour lines ("Bright, juicy orange nectar in a sleek 330 ml can.", etc.) | Flavour sequence — facts are verified, adjectives are proposed |
-| Family descriptions, section titles ("Three ways to pour", "Every Albina", "Let's fill your shelves.", "Stock Albina") | Homepage |
-| Bitter Soda line "The grown-up one in the Albina range." and "bittersweet" | Bitter Soda section |
-| Partners page lead ("Retailers, distributors and HoReCa partners…") | Partners page |
-| "Reward your palate." | Footer — shortened from the official "Reward your palate with the ultimate Albina juices!" |
+| "Svijet pun okusa." / "A world of flavour." | Hero headline — proposed campaign line, not an existing Albina slogan |
+| "Albina, brend iz Sarajeva: …" | Hero sentence — facts verified (brand launched in Sarajevo; range and pack types), wording proposed |
+| "Pronađi svoju Albinu", "Albina u vašoj ponudi.", "Iz Sarajeva, od 2019.", group descriptions | Homepage headings and short texts — facts verified, wording proposed |
+| Business text ("poslat ćemo uzorke … naš tim brzo odgovara na svaki upit") | Condensed from the official "Samples free" and "Customer support" copy |
+| Partners page lead, product enquiry text | Proposed wording |
 | 404 page line | Not-found page |
+
+The official slogan "Reward your palate with the ultimate Albina juices!" is no longer used (the footer previously repeated it twice).
 
 ## 3. Translations
 
@@ -30,7 +31,24 @@ albina.ba publishes its content in English only (plus one Bosnian news headline)
 
 Legal product text (product names as listed, descriptions, fruit content, ingredients) is shown **in the original English on both language versions**, with a note on the Bosnian pages, until Albina supplies approved Bosnian label text. Simple specification values (product type, packaging, shelf life) are translated.
 
-## 4. Data checks
+## 4. Product classification shown on the site
+
+albina.ba lists every juice with the same generic field "Product type: Fruit Juice", which contradicts the nectar/still-drink descriptions on the same pages. The site therefore does **not** show that field. The "Type" row is taken from the official description line; where name, description and packaging disagree, the majority is used and the case is listed here. Mapping: `src/data/products.ts → denomination`.
+
+| Product | Shown as | Sources |
+| --- | --- | --- |
+| Orange, Peach, Pineapple, Pear, Mango 330 ml | Fruit nectar / Voćni nektar | name "… Nectar", description "… nectar", packaging "Nektar od …" — all agree |
+| Red Grape 330 ml | Still fruit drink / Negazirani voćni napitak | name "RED GRAPE STILL DRINK" + packaging "Voćni napitak" vs description "Red grape nectar juice" — **confirm** |
+| Orange, Pineapple, Peach 1 L | Fruit nectar | description "… nectar" + packaging "Nektar" vs product name "… JUICE" — **confirm** |
+| Sour Cherry & Apple 1 L | Fruit nectar | description "Pulpy fruit nectar" + packaging; name says "FRUIT JUICE" — **confirm** |
+| Red Grape 1 L, Junior Red Grape | Still fruit drink | description "Red grape still drink" + packaging |
+| 100% Apple 1 L | Fruit juice / Voćni sok | "Apple juice from concentrate. Fruit content 100%." + packaging "Sok od jabuke" |
+| Junior Orange, Peach, Pineapple | Fruit nectar | description + packaging |
+| Bitter Soda | Carbonated soft drink / Gazirano bezalkoholno piće | "Soft Carbonated Drink" + packaging "Gazirano piće" |
+
+Ingredients and fruit-content lines are shown as published on albina.ba (English) on both language versions, with a small "label text as published on albina.ba" note, until Albina supplies approved Bosnian label text.
+
+## 5. Data checks
 
 | Item | Observation |
 | --- | --- |
@@ -47,7 +65,8 @@ Legal product text (product names as listed, descriptions, fruit content, ingred
 | Social links | facebook.com/AlbinaJuice and instagram.com/albinajuice, from albina.ba — confirm they are active. |
 | News | albina.ba's news list contains placeholder "Lorem ipsum" items. News was not migrated; only the May 2022 Sarajevo Business Forum participation is mentioned (Partners page). |
 
-## 5. Functionality and publishing
+## 6. Functionality and publishing
 
 - Enquiries open the visitor's e-mail client (`mailto:info@albina.ba`). There is no contact form backend; albina.ba's form was not reproduced.
-- The site is set to `noindex`. Do not deploy publicly or point any Albina domain at it without written authorisation.
+- The site is set to `noindex` in page metadata (switchable only with `SITE_INDEXABLE=true`) and through the `X-Robots-Tag` header in `vercel.json`. Do not deploy publicly or point any Albina domain at it without written authorisation.
+- Canonical URLs use the Vercel production URL of the project when no `NEXT_PUBLIC_SITE_URL` is set. Set `NEXT_PUBLIC_SITE_URL` once a final domain is agreed.

@@ -1,62 +1,48 @@
 import { getLocale, getTranslations } from "next-intl/server";
-import { flavours, type Product } from "@/data/products";
-import TextReveal from "@/components/motion/TextReveal";
+import { denomination, denominationLabel, type Product } from "@/data/products";
 
 /** Verified product data, transcribed from the matching albina.ba product page. */
 export default async function ProductDetails({ product: p }: { product: Product }) {
   const t = await getTranslations("product");
-  const locale = await getLocale();
-  const f = flavours[p.flavour];
+  const locale = (await getLocale()) as "en" | "bs";
   const o = p.official;
-  // Unambiguous spec values are localised; legal text (description, ingredients) stays as published.
-  const bs: Record<string, string> = {
-    "Fruit Juice": "Voćni sok",
-    "Soft Carbonated Drink": "Gazirano bezalkoholno piće",
-    "Aluminium can": "Aluminijska limenka",
-    "12 months": "12 mjeseci",
-  };
-  const l = (v: string) => (locale === "bs" ? (bs[v] ?? v) : v);
+  const pack = p.family === "can" ? t("canPack") : o.packaging;
   const rows: [string, string][] = [
-    [t("type"), l(o.productType)],
-    [t("packaging"), l(o.packaging)],
-    [t("range"), o.range],
+    [t("denomination"), denominationLabel[denomination[p.slug]][locale]],
     [t("volume"), o.volume],
-    [t("shelfLife"), l(o.shelfLife)],
+    [t("packaging"), pack],
+    [t("range"), o.range],
+    [t("shelfLife"), t("months")],
     [t("barcode"), o.barcode],
   ];
 
   return (
-    <section data-nav="dark" className="bg-paper px-[var(--gutter)] py-[clamp(80px,10vw,150px)] text-ink">
-      <div className="grid gap-14 lg:grid-cols-12">
+    <section data-nav="dark" className="bg-paper px-[var(--gutter)] py-[clamp(64px,8vw,120px)] text-ink">
+      <div className="grid gap-12 lg:grid-cols-12">
         <div className="lg:col-span-6">
-          <TextReveal as="h2" className="display text-[clamp(3rem,6vw,6rem)]" lines={[t("details")]} />
-          <p className="mt-8 font-display text-3xl font-bold uppercase" lang="en" style={{ color: f.inkIsLight ? f.color : f.deep }}>
-            {o.productName}
-          </p>
-          <p className="mt-3 text-xl font-semibold" lang="en">
-            {o.description}
-          </p>
+          <h2 className="display text-[clamp(2.6rem,5vw,4.5rem)]">{t("details")}</h2>
           {o.fruitContent && (
-            <p className="mt-1 text-xl" lang="en">
-              {o.fruitContent}
+            <p className="mt-6 text-xl font-semibold">
+              {t("fruitContent")}: <span lang="en">{o.fruitContent.replace(/^Fruit content /i, "").replace(/\.$/, "")}</span>
             </p>
           )}
-          <h3 className="mt-10 font-display text-xl font-bold uppercase tracking-wide">{t("ingredients")}</h3>
+          <h3 className="mt-8 font-display text-xl font-bold uppercase tracking-wide">
+            {t("ingredients")} <span className="ml-1 font-sans text-xs font-semibold normal-case tracking-normal opacity-60">({t("ingredientsSource")})</span>
+          </h3>
           <p className="prose-albina mt-3" lang="en">
             {o.ingredients}
           </p>
-          {locale === "bs" && <p className="mt-6 max-w-md text-sm opacity-70">{t("noteIngredients")}</p>}
         </div>
         <div className="lg:col-span-5 lg:col-start-8">
           <dl className="border-t-2 border-ink">
             {rows.map(([k, v]) => (
-              <div key={k} className="flex items-baseline justify-between gap-6 border-b border-ink/20 py-4">
+              <div key={k} className="flex items-baseline justify-between gap-6 border-b border-ink/20 py-3.5">
                 <dt className="text-sm font-semibold opacity-70">{k}</dt>
-                <dd className={`text-right font-display text-2xl font-bold ${k === t("barcode") ? "tabular-nums tracking-wide" : ""}`}>{v}</dd>
+                <dd className="text-right font-display text-xl font-bold tabular-nums md:text-2xl">{v}</dd>
               </div>
             ))}
           </dl>
-          <a href={o.sourceUrl} target="_blank" rel="noopener" className="link-underline mt-6 inline-block text-sm font-semibold">
+          <a href={o.sourceUrl} target="_blank" rel="noopener" className="link-underline mt-5 inline-block text-sm font-semibold">
             {t("source")} ↗
           </a>
         </div>

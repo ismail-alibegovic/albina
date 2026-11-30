@@ -2,39 +2,35 @@
 import { useRef } from "react";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
-import { Link } from "@/i18n/navigation";
 import { gsap, useGSAP } from "@/lib/gsap";
-import { flavours, type Product } from "@/data/products";
+import { displayLines, flavours, type Product } from "@/data/products";
 import { Blob, FlavourArt } from "@/components/illustrations/Fruit";
+import BackToCatalog from "./BackToCatalog";
 
-/** Full-screen, flavour-specific product hero used by every product page. */
+/** Flavour-coloured product hero: the name reads first, the pack stands beside it. */
 export default function ProductHero({ product: p }: { product: Product }) {
   const t = useTranslations("product");
   const locale = useLocale() as "en" | "bs";
   const f = flavours[p.flavour];
   const ref = useRef<HTMLElement>(null);
-  // Line breaks follow the packaging artwork ("SOUR CHERRY / & APPLE", "BITTER / SODA").
-  const words =
-    p.packName === "SOUR CHERRY & APPLE" ? ["SOUR CHERRY", "& APPLE"] : p.packName === "BITTER SODA" ? ["BITTER", "SODA"] : [p.packName];
-  const longest = Math.max(...words.map((w) => w.length));
-  const size = `min(${(92 / (longest * 0.56)).toFixed(2)}vw, ${words.length > 1 ? 30 : 46}svh)`;
-  const tilt = p.family === "junior" ? -5 : p.family === "carton" ? 6 : -8;
+  const name = f.name[locale];
+  const lines = displayLines(name.toUpperCase(), 9);
+  const longest = Math.max(...lines.map((l) => l.length));
+  const size = `min(${(50 / (longest * 0.54)).toFixed(2)}vw, ${lines.length > 1 ? 17 : 24}svh)`;
+  const sizeMobile = `min(${(90 / (longest * 0.54)).toFixed(2)}vw, 5.5rem)`;
+  const tilt = p.family === "junior" ? -4 : p.family === "carton" ? 4 : -6;
 
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        const tl = gsap.timeline({ delay: 0.35 });
-        tl.from(".ph-product", { yPercent: 60, rotate: tilt + 20, duration: 1.5, ease: "expo.out" }, 0)
-          .from(".ph-word .split-inner", { yPercent: 110, duration: 1.1, stagger: 0.08, ease: "expo.out" }, 0.05)
-          .from(".ph-blob", { scale: 0.3, rotate: -90, duration: 1.4, ease: "expo.out" }, 0)
-          .from(".ph-art", { scale: 0, rotate: -100, duration: 1.2, stagger: 0.08, ease: "back.out(1.5)" }, 0.2)
-          .from(".ph-ui", { y: 24, autoAlpha: 0, duration: 0.8, stagger: 0.06 }, 0.5);
-        gsap.to(".ph-float", { y: -14, duration: 2.6, ease: "sine.inOut", yoyo: true, repeat: -1 });
-        const st = { trigger: ref.current, start: "top top", end: "bottom top", scrub: 0.6 };
-        gsap.to(".ph-word", { yPercent: -30, ease: "none", scrollTrigger: st });
-        gsap.to(".ph-product", { yPercent: 14, rotate: tilt - 6, ease: "none", scrollTrigger: st });
-        gsap.to(".ph-art", { yPercent: -80, rotate: 60, ease: "none", scrollTrigger: st });
+        gsap.timeline({ delay: 0.15 })
+          .from(".ph-product", { yPercent: 8, rotate: tilt + 6, opacity: 0, duration: 0.9, ease: "power3.out" }, 0)
+          .from(".ph-line", { yPercent: 40, opacity: 0, duration: 0.8, stagger: 0.06, ease: "power3.out" }, 0.05)
+          .from(".ph-blob", { scale: 0.85, opacity: 0, duration: 0.9, ease: "power3.out" }, 0)
+          .from(".ph-art", { scale: 0.6, opacity: 0, duration: 0.8, stagger: 0.06, ease: "power3.out" }, 0.15)
+          .from(".ph-ui", { y: 14, opacity: 0, duration: 0.6, stagger: 0.05 }, 0.3);
+        gsap.to(".ph-float", { y: -8, duration: 3, ease: "sine.inOut", yoyo: true, repeat: -1 });
       });
     },
     { scope: ref },
@@ -44,69 +40,58 @@ export default function ProductHero({ product: p }: { product: Product }) {
     <section
       ref={ref}
       data-nav={f.inkIsLight ? "light" : "dark"}
-      className="relative h-[100svh] min-h-[640px] overflow-hidden"
+      className="relative flex min-h-[100svh] flex-col overflow-hidden px-[var(--gutter)] pb-8 pt-[96px] md:block md:min-h-[640px] md:pb-0 md:pt-0 md:h-[100svh]"
       style={{ background: f.color, color: f.ink }}
     >
-      <div className="pointer-events-none absolute left-1/2 top-1/2 w-[min(84vw,74svh)] -translate-x-1/2 -translate-y-1/2" aria-hidden>
-        <div className="ph-blob" style={{ color: f.deep }}>
+      {/* text */}
+      <div className="relative z-20 md:absolute md:left-[var(--gutter)] md:top-1/2 md:max-w-[50vw] md:-translate-y-1/2">
+        <BackToCatalog slug={p.slug} label={t("back")} className="ph-ui link-underline relative z-10 text-sm font-semibold" />
+        <h1 className="display mt-4 md:mt-6" style={{ lineHeight: lines.length > 1 ? 0.98 : undefined }}>
+          <span className="sr-only">Albina </span>
+          <span className="block md:hidden" style={{ fontSize: sizeMobile }} aria-hidden>
+            {lines.map((l) => (
+              <span key={l} className="ph-line block whitespace-nowrap">{l}</span>
+            ))}
+          </span>
+          <span className="hidden md:block" style={{ fontSize: size }} aria-hidden>
+            {lines.map((l) => (
+              <span key={l} className="ph-line block whitespace-nowrap">{l}</span>
+            ))}
+          </span>
+          <span className="sr-only">
+            {name}, {t(`family.${p.family}`)} {p.volume}
+          </span>
+        </h1>
+        <p className="ph-ui mt-4 font-display text-2xl font-bold uppercase md:text-3xl">
+          {t(`family.${p.family}`)}, {p.volume}
+        </p>
+        <p className="ph-ui text-base font-semibold opacity-85">{p.packDescriptor}</p>
+      </div>
+
+      {/* product */}
+      <div className="relative z-10 mt-4 flex min-h-[46svh] flex-1 items-center justify-center md:absolute md:inset-y-0 md:left-[52%] md:right-0 md:mt-0">
+        <div className="ph-blob pointer-events-none absolute left-1/2 top-1/2 w-[min(86vw,46svh)] -translate-x-1/2 -translate-y-1/2 md:w-[min(42vw,70svh)]" style={{ color: f.deep }} aria-hidden>
           <Blob variant={(p.slug.length % 3) as 0 | 1 | 2} className="w-full" />
         </div>
-      </div>
-
-      <h1 className="ph-word display pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 text-center" style={{ fontSize: size }}>
-        <span className="sr-only">Albina </span>
-        {words.map((w) => (
-          <span key={w} className="split-line">
-            <span className="split-inner">{w}</span>
-          </span>
-        ))}
-        <span className="sr-only"> {p.volume}</span>
-      </h1>
-
-      <div className="ph-art pointer-events-none absolute left-[5%] top-[16%] w-[20vw] min-w-[110px] max-w-[300px]" aria-hidden>
-        <FlavourArt flavour={p.flavour} piece={0} className="w-full" />
-      </div>
-      <div className="ph-art pointer-events-none absolute right-[5%] top-[22%] w-[14vw] min-w-[80px] max-w-[220px]" aria-hidden>
-        <FlavourArt flavour={p.flavour} piece={1} className="w-full" />
-      </div>
-      <div className="ph-art pointer-events-none absolute bottom-[14%] right-[22%] hidden w-[8vw] max-w-[120px] md:block" aria-hidden>
-        <FlavourArt flavour={p.flavour} piece={2} className="w-full" />
-      </div>
-
-      <div className="absolute inset-0 flex items-center justify-center pt-10">
-        <div className="ph-product" style={{ transform: `rotate(${tilt}deg)` }}>
+        <div className="ph-art pointer-events-none absolute right-[2%] top-[4%] w-[24%] max-w-[200px] md:right-[6%] md:top-[16%] md:w-[18%]" aria-hidden>
+          <FlavourArt flavour={p.flavour} piece={0} className="w-full" />
+        </div>
+        <div className="ph-art pointer-events-none absolute bottom-[8%] left-[6%] w-[16%] max-w-[130px] md:bottom-[14%] md:left-[10%] md:w-[11%]" aria-hidden>
+          <FlavourArt flavour={p.flavour} piece={1} className="w-full" />
+        </div>
+        <div className="ph-product relative" style={{ transform: `rotate(${tilt}deg)` }}>
           <div className="ph-float">
             <Image
               src={p.image}
-              alt={`Albina ${f.name[locale]} — ${t(`family.${p.family}`)}`}
+              alt={`Albina ${name}, ${t(`family.${p.family}`)} ${p.volume}`}
               width={p.width}
               height={p.height}
               priority
-              sizes="(max-width:768px) 50vw, 30svh"
-              className={`product-shadow w-auto ${p.family === "junior" ? "h-[56svh] md:h-[68svh]" : "h-[62svh] md:h-[78svh]"}`}
+              sizes="(max-width:768px) 40vw, 28svh"
+              className={`product-shadow w-auto ${p.family === "junior" ? "h-[38svh] md:h-[56svh]" : "h-[44svh] md:h-[70svh]"}`}
             />
           </div>
         </div>
-      </div>
-
-      {/* Front band of the name, so the pack sits inside the letters */}
-      <p aria-hidden className="ph-word display pointer-events-none absolute inset-x-0 top-1/2 -translate-y-1/2 text-center" style={{ fontSize: size, clipPath: "inset(70% 0 0 0)" }}>
-        {words.map((w) => (
-          <span key={w} className="split-line">
-            <span className="split-inner">{w}</span>
-          </span>
-        ))}
-      </p>
-
-      <div className="absolute inset-x-0 bottom-0 z-10 flex items-end justify-between gap-6 px-[var(--gutter)] pb-7 md:pb-10">
-        <div className="ph-ui">
-          <Link href="/products" className="link-underline text-sm font-semibold">
-            ← {t("back")}
-          </Link>
-          <p className="mt-3 font-display text-2xl font-bold uppercase md:text-3xl">{t(`family.${p.family}`)}</p>
-          <p className="text-sm font-semibold opacity-80">{p.packDescriptor}</p>
-        </div>
-        <p className="ph-ui display text-[clamp(3rem,7vw,6.5rem)]">{p.volume}</p>
       </div>
     </section>
   );

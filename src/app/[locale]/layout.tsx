@@ -8,6 +8,7 @@ import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SmoothScroll from "@/components/motion/SmoothScroll";
 import Intro, { introScript } from "@/components/motion/Intro";
+import { INDEXABLE, SITE_URL } from "@/lib/site";
 import "../globals.css";
 
 const barlow = Barlow_Condensed({
@@ -29,14 +30,24 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "meta" });
+  const og = { url: "/assets/og/albina-og.jpg", width: 1200, height: 630, alt: "Albina" };
   return {
-    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+    metadataBase: new URL(SITE_URL),
     title: { default: t("title"), template: "%s — Albina" },
     description: t("description"),
-    // Concept demo: keep it out of search engines until the client approves.
-    robots: { index: false, follow: false },
+    // Concept/preview: noindex unless SITE_INDEXABLE=true is set on purpose.
+    robots: INDEXABLE ? { index: true, follow: true } : { index: false, follow: false },
     icons: { icon: "/assets/brand/albina-mark.svg" },
-    openGraph: { title: t("title"), description: t("description"), images: ["/assets/og/albina-og.jpg"] },
+    openGraph: {
+      type: "website",
+      siteName: "Albina",
+      locale: locale === "bs" ? "bs_BA" : "en_GB",
+      alternateLocale: locale === "bs" ? ["en_GB"] : ["bs_BA"],
+      title: t("title"),
+      description: t("description"),
+      images: [og],
+    },
+    twitter: { card: "summary_large_image", title: t("title"), description: t("description"), images: [og.url] },
   };
 }
 

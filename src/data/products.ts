@@ -631,3 +631,64 @@ export const fruitShort = (p: Product) => {
   if (!fc || !pct) return null;
   return /minimum/i.test(fc) ? `min. ${pct}` : pct;
 };
+
+/**
+ * Legal denomination, decided from the official albina.ba data, never by
+ * assumption. albina.ba files every juice under one generic "Product type:
+ * Fruit Juice", so that field is not shown. Instead the denomination follows
+ * the official description line; where the description, product name and
+ * packaging disagree, the majority wins and the case is listed in
+ * docs/CLIENT-APPROVALS.md (Red Grape 330 ml, Orange/Pineapple/Peach 1 L names).
+ */
+export type Denomination = "nectar" | "still-drink" | "juice" | "carbonated";
+
+export const denomination: Record<string, Denomination> = {
+  "orange-330ml": "nectar", // name "ORANGE Nectar", description "Orange juice nectar."
+  "peach-330ml": "nectar",
+  "pineapple-330ml": "nectar",
+  "red-grape-330ml": "still-drink", // name "STILL DRINK" + packaging "Voćni napitak" vs description "nectar juice"
+  "pear-330ml": "nectar",
+  "mango-330ml": "nectar",
+  "bitter-soda-330ml": "carbonated",
+  "orange-1l": "nectar", // description "Orange nectar from concentrate." (name says "JUICE")
+  "sour-cherry-apple-1l": "nectar", // "Pulpy fruit nectar"
+  "pineapple-1l": "nectar",
+  "red-grape-1l": "still-drink",
+  "apple-100-1l": "juice", // "Apple juice from concentrate. Fruit content 100%."
+  "peach-1l": "nectar",
+  "junior-orange-200ml": "nectar",
+  "junior-peach-200ml": "nectar",
+  "junior-red-grape-200ml": "still-drink",
+  "junior-pineapple-200ml": "nectar",
+};
+
+export const denominationLabel: Record<Denomination, Localised> = {
+  nectar: { en: "Fruit nectar", bs: "Voćni nektar" },
+  "still-drink": { en: "Still fruit drink", bs: "Negazirani voćni napitak" },
+  juice: { en: "Fruit juice", bs: "Voćni sok" },
+  carbonated: { en: "Carbonated soft drink", bs: "Gazirano bezalkoholno piće" },
+};
+
+/** Catalogue filters; values are kept in the URL as ?family=… */
+export const FILTER_KEYS = ["all", "can", "carton", "junior", "soda"] as const;
+export type FilterKey = (typeof FILTER_KEYS)[number];
+export const matchesFilter = (p: Product, f: FilterKey) =>
+  f === "all" ? true : f === "soda" ? p.flavour === "bitter-soda" : p.family === f;
+
+/** Split a display name into balanced lines when it is long (e.g. "CRVENO GROŽĐE"). */
+export const displayLines = (name: string, max = 10) => {
+  if (name.length <= max || !name.includes(" ")) return [name];
+  const words = name.split(" ");
+  let best: string[] = [name];
+  let bestLen = Infinity;
+  for (let i = 1; i < words.length; i++) {
+    const a = words.slice(0, i).join(" ");
+    const b = words.slice(i).join(" ");
+    const l = Math.max(a.length, b.length);
+    if (l < bestLen) {
+      bestLen = l;
+      best = [a, b];
+    }
+  }
+  return best;
+};

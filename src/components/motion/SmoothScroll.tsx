@@ -1,36 +1,84 @@
 "use client";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import Lenis from "lenis";
 import { usePathname } from "next/navigation";
 import { gsap, ScrollTrigger, prefersReducedMotion } from "@/lib/gsap";
 import { setLenis, getLenis } from "@/lib/lenis";
 
-/** Lenis smooth scrolling, driven by the GSAP ticker so ScrollTrigger stays in sync. */
+const keyFor = () => `albina-scroll:${location.pathname}${location.search}`;
+
+/**
+ * Lenis smooth scrolling on the GSAP ticker, plus scroll restoration that
+ * matches browser expectations: new pages start at the top, Back/Forward
+ * returns to where the visitor was.
+ */
 export default function SmoothScroll() {
   const pathname = usePathname();
+  const popped = useRef(false);
 
   useEffect(() => {
-    if (prefersReducedMotion()) return;
-    const lenis = new Lenis({ lerp: 0.11, wheelMultiplier: 1, touchMultiplier: 1.2 });
-    setLenis(lenis);
-    lenis.on("scroll", ScrollTrigger.update);
-    const tick = (time: number) => lenis.raf(time * 1000);
-    gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    const onPop = () => {
+      popped.current = true;
+    };
+    let t = 0;
+    const save = () => {
+      window.clearTimeout(t);
+      t = window.setTimeout(() => {
+        try {
+          sessionStorage.setItem(keyFor(), String(Math.round(window.scrollY)));
+        } catch {}
+      }, 120);
+    };
+    window.addEventListener("popstate", onPop);
+    window.addEventListener("scroll", save, { passive: true });
+
+    let lenis: Lenis | null = null;
+    let tick: ((time: number) => void) | null = null;
+    if (!prefersReducedMotion()) {
+      lenis = new Lenis({ lerp: 0.12, wheelMultiplier: 1, touchMultiplier: 1.1 });
+      setLenis(lenis);
+      lenis.on("scroll", ScrollTrigger.update);
+      tick = (time: number) => lenis!.raf(time * 1000);
+      gsap.ticker.add(tick);
+      gsap.ticker.lagSmoothing(0);
+    }
     return () => {
-      gsap.ticker.remove(tick);
-      lenis.destroy();
+      window.removeEventListener("popstate", onPop);
+      window.removeEventListener("scroll", save);
+      if (tick) gsap.ticker.remove(tick);
+      lenis?.destroy();
       setLenis(null);
     };
   }, []);
 
-  // New route: start at the top and re-measure triggers once the page has laid out.
   useEffect(() => {
     const lenis = getLenis();
-    if (window.location.hash) return;
-    if (lenis) lenis.scrollTo(0, { immediate: true, force: true });
-    else window.scrollTo(0, 0);
-    const id = window.setTimeout(() => ScrollTrigger.refresh(), 120);
+    // Any scroll lock left by a menu or overlay must not survive navigation.
+    document.documentElement.style.overflow = "";
+    lenis?.start();
+
+    let target = 0;
+    if (popped.current) {
+      try {
+        target = Number(sessionStorage.getItem(keyFor()) ?? 0) || 0;
+      } catch {}
+    } else if (window.location.hash) {
+      return;
+    }
+    popped.current = false;
+
+    const jump = () => {
+      if (lenis) lenis.scrollTo(target, { immediate: true, force: true });
+      else window.scrollTo(0, target);
+    };
+    jump();
+    // Re-measure once the new page has laid out, then settle on the target again
+    // (pinned sections add height only after ScrollTrigger refreshes).
+    const id = window.setTimeout(() => {
+      ScrollTrigger.refresh();
+      jump();
+    }, 140);
     return () => window.clearTimeout(id);
   }, [pathname]);
 

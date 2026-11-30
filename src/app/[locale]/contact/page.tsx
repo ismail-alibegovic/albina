@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { contact } from "@/data/products";
 import PageHero from "@/components/layout/PageHero";
+import type { Locale } from "@/i18n/routing";
+import { pageMeta } from "@/lib/site";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "pages.contact" });
-  return { title: t("title"), description: t("lead") };
+  return pageMeta({ locale: locale as Locale, href: "/contact", title: t("title"), description: t("lead") });
 }
 
 export default async function ContactPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -21,14 +23,14 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
   ];
   return (
     <>
-      <PageHero title={t("title")} lead={t("lead")} color="#FA6448" products={["peach-330ml", "junior-peach-200ml", "sour-cherry-apple-1l", "orange-330ml"]} />
+      <PageHero title={t("title")} lead={t("lead")} color="#FA6448" products={["peach-330ml", "sour-cherry-apple-1l", "junior-peach-200ml"]} />
       <section data-nav="dark" className="bg-paper px-[var(--gutter)] py-[clamp(80px,10vw,150px)]">
         <ul className="border-t-2 border-ink">
           {rows.map((r) => (
             <li key={r.label} className="border-b border-ink/20">
               <a href={r.href} className="group flex flex-col gap-2 py-8 md:flex-row md:items-baseline md:justify-between" target={r.href.startsWith("http") ? "_blank" : undefined} rel="noopener">
                 <span className="text-sm font-semibold opacity-70">{r.label}</span>
-                <span className="display break-all text-[clamp(2.4rem,7vw,7rem)] transition-colors duration-300 group-hover:text-[var(--c)]" style={{ "--c": r.color } as React.CSSProperties}>
+                <span className="display break-all text-[clamp(2rem,6vw,5.5rem)] transition-colors duration-300 group-hover:text-[var(--c)]" style={{ "--c": r.color } as React.CSSProperties}>
                   {r.value}
                 </span>
               </a>
@@ -36,7 +38,7 @@ export default async function ContactPage({ params }: { params: Promise<{ locale
           ))}
           <li className="flex flex-col gap-2 border-b border-ink/20 py-8 md:flex-row md:items-baseline md:justify-between">
             <span className="text-sm font-semibold opacity-70">{t("address")}</span>
-            <address className="display text-right text-[clamp(2rem,4.5vw,4.5rem)] not-italic md:text-right">
+            <address className="display text-[clamp(1.8rem,3.6vw,3.5rem)] not-italic md:text-right">
               {contact.company}
               <br />
               {contact.street}, {contact.city}

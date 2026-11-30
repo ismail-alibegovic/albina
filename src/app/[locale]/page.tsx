@@ -1,12 +1,17 @@
+import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
+import type { Locale } from "@/i18n/routing";
+import { pageMeta } from "@/lib/site";
 import Hero from "@/components/home/Hero";
 import FlavourExperience from "@/components/home/FlavourExperience";
-import BrandWall from "@/components/home/BrandWall";
+import ProductGroups from "@/components/home/ProductGroups";
 import BrandStory from "@/components/home/BrandStory";
-import ProductFamilies from "@/components/home/ProductFamilies";
-import ProductExplorer from "@/components/home/ProductExplorer";
-import BitterSoda from "@/components/home/BitterSoda";
-import Distribution from "@/components/home/Distribution";
+import BusinessCta from "@/components/home/BusinessCta";
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  return pageMeta({ locale: locale as Locale, href: "/" });
+}
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -15,12 +20,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     <>
       <Hero />
       <FlavourExperience />
-      <BrandWall />
+      <ProductGroups />
       <BrandStory />
-      <ProductFamilies />
-      <ProductExplorer />
-      <BitterSoda />
-      <Distribution />
+      <BusinessCta />
     </>
   );
 }

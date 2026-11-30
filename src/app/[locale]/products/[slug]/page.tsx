@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { routing } from "@/i18n/routing";
-import { contact, flavours, getProduct, otherFormats, products, related } from "@/data/products";
+import { routing, type Locale } from "@/i18n/routing";
+import { contact, denomination, denominationLabel, flavours, getProduct, otherFormats, products, related } from "@/data/products";
+import { pageMeta } from "@/lib/site";
 import ProductHero from "@/components/products/ProductHero";
 import ProductDetails from "@/components/products/ProductDetails";
 import RelatedProducts from "@/components/products/RelatedProducts";
@@ -18,12 +19,17 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const p = getProduct(slug);
   if (!p) return {};
   const t = await getTranslations({ locale, namespace: "product" });
-  const name = flavours[p.flavour].name[locale as "en" | "bs"];
-  return {
-    title: `${name} ${p.volume}`,
-    description: `${p.official.description} ${p.official.fruitContent ?? ""} ${t(`family.${p.family}`)}.`.trim(),
-    openGraph: { images: [p.image] },
-  };
+  const loc = locale as Locale;
+  const name = flavours[p.flavour].name[loc];
+  const title = `${name} — ${t(`family.${p.family}`)} ${p.volume}`;
+  const description = `${denominationLabel[denomination[p.slug]][loc]}, ${p.volume}. ${p.packDescriptor}.`;
+  return pageMeta({
+    locale: loc,
+    href: { pathname: "/products/[slug]", params: { slug } },
+    title,
+    description,
+    image: { url: p.image, width: p.width, height: p.height, alt: `Albina ${name}` },
+  });
 }
 
 export default async function ProductPage({ params }: { params: Promise<Params> }) {
@@ -33,8 +39,8 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
   if (!p) notFound();
   const t = await getTranslations("product");
   const f = flavours[p.flavour];
-  const name = f.name[locale as "en" | "bs"];
-  const subject = encodeURIComponent(`${t("enquiry", { name: `Albina ${name} ${p.volume}` })}`);
+  const name = f.name[locale as Locale];
+  const subject = encodeURIComponent(`${t("enquiry")} Albina ${name} ${p.volume}`);
 
   return (
     <>
@@ -42,16 +48,21 @@ export default async function ProductPage({ params }: { params: Promise<Params> 
       <ProductDetails product={p} />
       <RelatedProducts title="otherFormats" items={otherFormats(p)} />
       <RelatedProducts title="related" items={related(p)} />
-      <section data-nav={f.inkIsLight ? "light" : "dark"} className="px-[var(--gutter)] py-[clamp(72px,10vw,150px)]" style={{ background: f.color, color: f.ink }}>
-        <p className="display max-w-5xl text-[clamp(2.8rem,7vw,7rem)]">{t("enquiry", { name: `${name} ${p.volume}` })}</p>
-        <a
-          href={`mailto:${contact.email}?subject=${subject}`}
-          className="btn mt-10"
-          style={{ "--btn-bg": f.ink, "--btn-fg": f.color, "--btn-dot": f.light } as React.CSSProperties}
-        >
-          {t("enquiryCta")}
-          <span className="btn-dot" />
-        </a>
+      <section data-nav="light" className="bg-ink px-[var(--gutter)] py-[clamp(64px,8vw,110px)] text-cream">
+        <div className="flex flex-wrap items-end justify-between gap-8">
+          <div className="max-w-2xl">
+            <h2 className="display text-[clamp(2.4rem,5vw,4.5rem)]">{t("enquiry")}</h2>
+            <p className="mt-4 text-lg opacity-90">{t("enquiryText")}</p>
+          </div>
+          <a
+            href={`mailto:${contact.email}?subject=${subject}`}
+            className="btn"
+            style={{ "--btn-bg": "var(--color-cream)", "--btn-fg": "var(--color-ink)", "--btn-dot": f.color } as React.CSSProperties}
+          >
+            {t("enquiryCta")}
+            <span className="btn-dot" />
+          </a>
+        </div>
       </section>
     </>
   );

@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import PageHero from "@/components/layout/PageHero";
-import ProductExplorer from "@/components/home/ProductExplorer";
+import type { Locale } from "@/i18n/routing";
+import { pageMeta } from "@/lib/site";
+import Catalog from "@/components/products/Catalog";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "pages.products" });
-  return { title: t("title"), description: t("lead") };
+  return pageMeta({ locale: locale as Locale, href: "/products", title: t("title"), description: t("lead") });
 }
 
 export default async function ProductsPage({ params }: { params: Promise<{ locale: string }> }) {
@@ -14,9 +15,12 @@ export default async function ProductsPage({ params }: { params: Promise<{ local
   setRequestLocale(locale);
   const t = await getTranslations("pages.products");
   return (
-    <>
-      <PageHero title={t("title")} lead={t("lead")} color="#FDBE03" products={["orange-1l", "pineapple-330ml", "junior-red-grape-200ml", "bitter-soda-330ml"]} />
-      <ProductExplorer syncUrl />
-    </>
+    <section data-nav="dark" className="bg-paper px-[var(--gutter)] pb-[clamp(64px,8vw,120px)] pt-[104px] md:pt-[128px]">
+      <div className="mb-5 flex flex-wrap items-end justify-between gap-x-10 gap-y-2 md:mb-7">
+        <h1 className="display text-[clamp(3rem,7vw,6rem)]">{t("title")}</h1>
+        <p className="max-w-xl text-base md:pb-2 md:text-lg">{t("lead")}</p>
+      </div>
+      <Catalog />
+    </section>
   );
 }

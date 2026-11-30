@@ -6,9 +6,9 @@ export default async function RelatedProducts({ title, items }: { title: "otherF
   if (!items.length) return null;
   const t = await getTranslations("product");
   return (
-    <section data-nav="dark" className="bg-paper px-[var(--gutter)] pb-[clamp(64px,8vw,120px)]">
-      <h2 className="display border-t-2 border-ink pt-8 text-[clamp(2.4rem,5vw,4.5rem)]">{t(title)}</h2>
-      <ul className="mt-8 grid grid-cols-2 md:grid-cols-4">
+    <section data-nav="dark" className="bg-paper px-[var(--gutter)] pb-[clamp(56px,7vw,100px)]">
+      <h2 className="display border-t-2 border-ink pt-7 text-[clamp(2rem,4vw,3.5rem)]">{t(title)}</h2>
+      <ul className="mt-6 grid grid-cols-2 md:grid-cols-4">
         {items.map((p) => (
           <li key={p.slug}>
             <ProductCard product={p} />
