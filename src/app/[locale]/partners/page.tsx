@@ -1,0 +1,26 @@
+import type { Metadata } from "next";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import PageHero from "@/components/layout/PageHero";
+import Distribution from "@/components/home/Distribution";
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "pages.partners" });
+  return { title: t("title"), description: t("lead") };
+}
+
+export default async function PartnersPage({ params }: { params: Promise<{ locale: string }> }) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  const t = await getTranslations("pages.partners");
+  return (
+    <>
+      <PageHero title={t("title")} lead={t("lead")} color="#C9D44A" products={["pear-330ml", "apple-100-1l", "junior-peach-200ml", "mango-330ml"]} />
+      <Distribution />
+      <section data-nav="light" className="grid gap-8 bg-ink px-[var(--gutter)] py-20 text-cream md:grid-cols-12">
+        <h2 className="display text-5xl md:col-span-5 md:text-6xl">{t("forumTitle")}</h2>
+        <p className="prose-albina text-lg md:col-span-6 md:col-start-7">{t("forum")}</p>
+      </section>
+    </>
+  );
+}

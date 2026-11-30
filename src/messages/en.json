@@ -1,0 +1,214 @@
+{
+  "meta": {
+    "title": "Albina — Fruit juices, nectars and Bitter Soda from Sarajevo",
+    "description": "Albina fruit nectars, juices and Bitter Soda in 330 ml cans, 1 L cartons and 200 ml Junior packs. A brand of CONTINENTAL Grupa, Sarajevo.",
+    "conceptNote": "Design concept for client review"
+  },
+  "nav": {
+    "home": "Home",
+    "products": "Products",
+    "about": "About us",
+    "partners": "Business partners",
+    "contact": "Contact",
+    "menu": "Menu",
+    "close": "Close",
+    "skip": "Skip to content",
+    "language": "Language",
+    "switchTo": "Prebaci na bosanski"
+  },
+  "intro": {
+    "label": "Albina is loading"
+  },
+  "hero": {
+    "headline": [
+      "A world",
+      "of flavour."
+    ],
+    "lead": "A gift given to us by nature for endless enjoyment of its fruits.",
+    "cta": "Explore the flavours",
+    "canLabel": "Albina Orange nectar, 330 ml can"
+  },
+  "flavours": {
+    "title": "Six fruits, one can",
+    "indicator": "Choose a flavour",
+    "viewProduct": "View {name}",
+    "fruitContent": "Fruit content",
+    "shelfLife": "Shelf life",
+    "lines": {
+      "orange": "Bright, juicy orange nectar in a sleek 330 ml can.",
+      "peach": "Soft, velvety peach nectar made from peach purée.",
+      "pineapple": "Sunny pineapple nectar, made with 50% pineapple juice concentrate.",
+      "red-grape": "A deep red grape still drink with natural flavouring.",
+      "pear": "Smooth pear nectar made from pear purée.",
+      "mango": "Rich mango nectar made from mango purée."
+    }
+  },
+  "wall": {
+    "label": "The full Albina range"
+  },
+  "story": {
+    "kicker": "About Albina",
+    "headline": "A gift given to us by nature for endless enjoyment of its fruits.",
+    "p1": "ALBINA has sorted the best varieties of fruit and transformed them into juice while still keeping all the natural properties of the fruit.",
+    "p2": "Enjoy the refreshing flavours of orange, peach, pineapple, red grape, pear and mango, as well as the flavour of Bitter Soda, which will give your senses a delightful experience.",
+    "p3": "Albina juices are made with modern technology that keeps all the natural properties of the fruit and makes all generations glad to drink them.",
+    "familyTitle": "The Albina family",
+    "family": "ALBINA was the first juice and beverage brand of CONTINENTAL Grupa, launched in Sarajevo, Bosnia and Herzegovina, in 2019. We are still one of the few locally created juice companies.",
+    "since": "Sarajevo, 2019",
+    "more": "Read our story",
+    "headlineLines": [
+      "A gift given to us",
+      "by nature for endless",
+      "enjoyment of its fruits."
+    ]
+  },
+  "values": {
+    "quality": {
+      "title": "Quality",
+      "text": "To meet the needs of our customers while being the leading company producing quality products."
+    },
+    "service": {
+      "title": "Service",
+      "text": "To provide customers with a high level of service and always keep our juices and all other products accessible to our customers."
+    },
+    "environment": {
+      "title": "Environmentally friendly",
+      "text": "We take responsibility and are loyal to the environment, because we believe nature is our most precious resource."
+    }
+  },
+  "families": {
+    "title": "Three ways to pour",
+    "can": {
+      "name": "330 ml cans",
+      "big": "330 ml",
+      "text": "Six fruit flavours and Bitter Soda in sleek aluminium cans.",
+      "cta": "See all cans"
+    },
+    "carton": {
+      "name": "1 L cartons",
+      "big": "1 L",
+      "text": "Family-size nectars and 100% apple juice in Tetra Prisma cartons with a screw cap.",
+      "cta": "See all cartons"
+    },
+    "junior": {
+      "name": "Albina Junior",
+      "big": "Junior",
+      "text": "Orange, peach, pineapple and red grape in a 200 ml carton.",
+      "cta": "See Junior"
+    },
+    "count": "{count, plural, one {# product} other {# products}}"
+  },
+  "explorer": {
+    "title": "Every Albina",
+    "filters": {
+      "all": "All",
+      "can": "330 ml",
+      "carton": "1 L",
+      "junior": "Junior",
+      "soda": "Bitter Soda"
+    },
+    "filterLabel": "Filter products",
+    "showing": "{count, plural, one {# product} other {# products}}",
+    "ctaTitle": "Stock Albina",
+    "ctaText": "Free samples of any product for retailers and distributors."
+  },
+  "soda": {
+    "kicker": "Soft carbonated drink",
+    "title": [
+      "Bitter",
+      "Soda"
+    ],
+    "text": "Sparkling, bittersweet and coloured with black carrot juice concentrate. The grown-up one in the Albina range.",
+    "ingredientsTitle": "Ingredients",
+    "cta": "Discover Bitter Soda"
+  },
+  "business": {
+    "kicker": "For business partners",
+    "title": "Let’s fill your shelves.",
+    "samplesTitle": "Free samples",
+    "samples": "We will follow customers’ requirements and send all desired products.",
+    "supportTitle": "Customer support",
+    "support": "Our team is always ready to give you full support at any time, and we will respond to your question or request promptly.",
+    "promise": "We are constantly developing our brands and our values, so that our customers can feel good value, good service and high-quality products.",
+    "cansTitle": "Why aluminium cans",
+    "cans": [
+      "Absolute protection against gas, oxygen, light, moisture, heat and other influences.",
+      "Aluminium cans are environmentally friendly and can be recycled multiple times.",
+      "They preserve taste and vitamins.",
+      "Products in this packaging retain their natural elements, vitamins and nutrients without preservatives.",
+      "The packaging is more economical for the end user, cost-effective, and easier to transport and store in the retail chain.",
+      "Cans are better for shipping than other types of packaging."
+    ],
+    "cta": "Send a business enquiry",
+    "enquirySubject": "Business enquiry — Albina"
+  },
+  "footer": {
+    "big": "Reward your palate.",
+    "sub": "Reward your palate with the ultimate Albina juices!",
+    "contact": "Contact",
+    "follow": "Follow",
+    "explore": "Explore",
+    "rights": "© ALBINA, CONTINENTAL Grupa",
+    "concept": "Website and packaging are a design concept, not approved production material.",
+    "top": "Back to top"
+  },
+  "product": {
+    "details": "Product details",
+    "type": "Product type",
+    "packaging": "Packaging",
+    "range": "Range",
+    "volume": "Volume",
+    "shelfLife": "Shelf life",
+    "barcode": "Barcode",
+    "ingredients": "Ingredients",
+    "fruitContent": "Fruit content",
+    "description": "Description",
+    "source": "Product data from albina.ba",
+    "otherFormats": "Also available as",
+    "related": "You might also like",
+    "enquiry": "Interested in stocking {name}?",
+    "enquiryCta": "Send an enquiry",
+    "back": "All products",
+    "family": {
+      "can": "330 ml can",
+      "carton": "1 L carton",
+      "junior": "Junior 200 ml"
+    },
+    "noteIngredients": ""
+  },
+  "pages": {
+    "products": {
+      "title": "Products",
+      "lead": "Fruit nectars, 100% apple juice, red grape still drinks and Bitter Soda, in three packaging families."
+    },
+    "about": {
+      "title": "Welcome to ALBINA",
+      "intro": "Here at ALBINA we believe it’s about making small, mindful choices each day, as simple as deciding what to fuel your body with, which has the power to benefit your health, the environment and the planet too.",
+      "p2": "That’s why we are passionate about creating nourishing products like our delicious range of nutritional fruit juices. We take care in selecting quality local fruits direct from the farm to make the choice an easy one for you. We always use fresh, real natural ingredients over artificial substitutes and never add preservatives to our products. That’s just a part of our commitment towards promoting healthy lifestyles.",
+      "p3": "Fruit juices have become an integral part of the human diet and are enjoyed by people of all ages because they provide fast energy and vital nutrients. Fruit juices are made by extracting the pulp from fruits and are commonly consumed as a beverage or used to flavour foods.",
+      "environment2": "We choose to reduce our waste output even further and protect nature for ourselves and future generations by using our materials wisely.",
+      "familyTitle": "ALBINA family",
+      "family1": "ALBINA was the first juice and beverage brand of CONTINENTAL Grupa, and it was launched in Sarajevo, Bosnia and Herzegovina, in 2019. We’re still one of the few locally created juice companies. Our ultimate goal is for our brand to become a faithful companion of future generations.",
+      "family2": "Albina had modest beginnings, and it is with appreciation and pride that we have developed into a regionally recognised brand. Our product mix now includes fruit beverages, fruit juices and non-carbonated drinks. In the near future, the company’s development plans include processing fruits and vegetables into various finished products."
+    },
+    "partners": {
+      "title": "Business partners",
+      "lead": "Retailers, distributors and HoReCa partners: tell us what you need and we will send samples of any Albina product.",
+      "forumTitle": "Sarajevo Business Forum",
+      "forum": "In May 2022, ALBINA took part in the Sarajevo Business Forum, a prestigious regional business gathering."
+    },
+    "contact": {
+      "title": "Contact",
+      "lead": "Write or call us — for orders, samples, partnerships or anything about Albina.",
+      "address": "Address",
+      "phone": "Phone",
+      "email": "Email",
+      "web": "Web",
+      "write": "Write to us"
+    }
+  },
+  "notFound": {
+    "title": "This page has been squeezed dry.",
+    "cta": "Back to the homepage"
+  }
+}

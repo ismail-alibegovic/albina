@@ -1,0 +1,214 @@
+{
+  "meta": {
+    "title": "Albina — Voćni sokovi, nektari i Bitter Soda iz Sarajeva",
+    "description": "Albina voćni nektari, sokovi i Bitter Soda u limenkama od 330 ml, kartonskim pakovanjima od 1 L i Junior pakovanjima od 200 ml. Brend CONTINENTAL Grupe, Sarajevo.",
+    "conceptNote": "Dizajnerski koncept za pregled klijenta"
+  },
+  "nav": {
+    "home": "Početna",
+    "products": "Proizvodi",
+    "about": "O nama",
+    "partners": "Poslovni partneri",
+    "contact": "Kontakt",
+    "menu": "Meni",
+    "close": "Zatvori",
+    "skip": "Preskoči na sadržaj",
+    "language": "Jezik",
+    "switchTo": "Switch to English"
+  },
+  "intro": {
+    "label": "Albina se učitava"
+  },
+  "hero": {
+    "headline": [
+      "Svijet",
+      "pun okusa."
+    ],
+    "lead": "Dar koji nam je priroda dala za beskrajno uživanje u njenim plodovima.",
+    "cta": "Istraži okuse",
+    "canLabel": "Albina nektar od narandže, limenka 330 ml"
+  },
+  "flavours": {
+    "title": "Šest voćki, jedna limenka",
+    "indicator": "Odaberi okus",
+    "viewProduct": "Pogledaj {name}",
+    "fruitContent": "Udio voća",
+    "shelfLife": "Rok trajanja",
+    "lines": {
+      "orange": "Svijetli, sočni nektar od narandže u vitkoj limenci od 330 ml.",
+      "peach": "Mekan, baršunast nektar od breskve, napravljen od pirea breskve.",
+      "pineapple": "Sunčani nektar od ananasa, sa 50% koncentrata soka od ananasa.",
+      "red-grape": "Tamni voćni napitak od crvenog grožđa s prirodnom aromom.",
+      "pear": "Glatki nektar od kruške, napravljen od pirea kruške.",
+      "mango": "Bogati nektar od manga, napravljen od pirea manga."
+    }
+  },
+  "wall": {
+    "label": "Cijela Albina ponuda"
+  },
+  "story": {
+    "kicker": "O Albini",
+    "headline": "Dar koji nam je priroda dala za beskrajno uživanje u njenim plodovima.",
+    "p1": "ALBINA je odabrala najbolje sorte voća i pretvorila ih u sok, zadržavajući sva prirodna svojstva voća.",
+    "p2": "Uživajte u osvježavajućim okusima narandže, breskve, ananasa, crvenog grožđa, kruške i manga, kao i u okusu Bitter Sode, koji će vašim čulima pružiti pravi užitak.",
+    "p3": "Albina sokovi proizvode se modernom tehnologijom koja čuva sva prirodna svojstva voća, pa ih rado piju sve generacije.",
+    "familyTitle": "Albina porodica",
+    "family": "ALBINA je prvi brend sokova i pića CONTINENTAL Grupe, pokrenut u Sarajevu, u Bosni i Hercegovini, 2019. godine. I dalje smo jedna od rijetkih domaćih kompanija za proizvodnju sokova.",
+    "since": "Sarajevo, 2019.",
+    "more": "Pročitaj našu priču",
+    "headlineLines": [
+      "Dar koji nam je",
+      "priroda dala za beskrajno",
+      "uživanje u njenim plodovima."
+    ]
+  },
+  "values": {
+    "quality": {
+      "title": "Kvalitet",
+      "text": "Ispuniti potrebe naših kupaca i biti vodeća kompanija u proizvodnji kvalitetnih proizvoda."
+    },
+    "service": {
+      "title": "Usluga",
+      "text": "Pružiti kupcima visok nivo usluge i uvijek držati naše sokove i sve ostale proizvode dostupnim našim kupcima."
+    },
+    "environment": {
+      "title": "Ekološki odgovorno",
+      "text": "Preuzimamo odgovornost i odani smo okolišu, jer vjerujemo da je priroda naše najdragocjenije bogatstvo."
+    }
+  },
+  "families": {
+    "title": "Tri načina da natočiš",
+    "can": {
+      "name": "Limenke 330 ml",
+      "big": "330 ml",
+      "text": "Šest voćnih okusa i Bitter Soda u vitkim aluminijskim limenkama.",
+      "cta": "Sve limenke"
+    },
+    "carton": {
+      "name": "Kartoni 1 L",
+      "big": "1 L",
+      "text": "Porodična pakovanja nektara i 100% soka od jabuke u Tetra Prisma kartonu s čepom.",
+      "cta": "Svi kartoni"
+    },
+    "junior": {
+      "name": "Albina Junior",
+      "big": "Junior",
+      "text": "Narandža, breskva, ananas i crveno grožđe u kartonu od 200 ml.",
+      "cta": "Pogledaj Junior"
+    },
+    "count": "{count, plural, one {# proizvod} few {# proizvoda} other {# proizvoda}}"
+  },
+  "explorer": {
+    "title": "Svaka Albina",
+    "filters": {
+      "all": "Sve",
+      "can": "330 ml",
+      "carton": "1 L",
+      "junior": "Junior",
+      "soda": "Bitter Soda"
+    },
+    "filterLabel": "Filtriraj proizvode",
+    "showing": "{count, plural, one {# proizvod} few {# proizvoda} other {# proizvoda}}",
+    "ctaTitle": "Albina na vašim policama",
+    "ctaText": "Besplatni uzorci bilo kojeg proizvoda za trgovce i distributere."
+  },
+  "soda": {
+    "kicker": "Gazirano bezalkoholno piće",
+    "title": [
+      "Bitter",
+      "Soda"
+    ],
+    "text": "Gazirana, gorko-slatka i obojena koncentratom soka od crne mrkve. Ona odrasla u Albina porodici.",
+    "ingredientsTitle": "Sastojci",
+    "cta": "Otkrij Bitter Sodu"
+  },
+  "business": {
+    "kicker": "Za poslovne partnere",
+    "title": "Napunimo vaše police.",
+    "samplesTitle": "Besplatni uzorci",
+    "samples": "Pratit ćemo zahtjeve kupaca i poslati sve željene proizvode.",
+    "supportTitle": "Podrška kupcima",
+    "support": "Naš tim je uvijek spreman pružiti vam punu podršku u bilo koje vrijeme i brzo ćemo odgovoriti na vaše pitanje ili zahtjev.",
+    "promise": "Stalno razvijamo naše brendove i naše vrijednosti, kako bi naši kupci osjetili dobru vrijednost, dobru uslugu i visokokvalitetne proizvode.",
+    "cansTitle": "Zašto aluminijske limenke",
+    "cans": [
+      "Apsolutna zaštita od plina, kisika, svjetlosti, vlage, toplote i drugih utjecaja.",
+      "Aluminijske limenke su ekološki prihvatljive i mogu se reciklirati više puta.",
+      "Čuvaju okus i vitamine.",
+      "Proizvodi u ovom pakovanju zadržavaju prirodne elemente, vitamine i hranjive tvari bez konzervansa.",
+      "Pakovanje je ekonomičnije za krajnjeg korisnika, isplativo i lakše za transport i skladištenje u maloprodajnom lancu.",
+      "Limenke su pogodnije za transport od drugih vrsta pakovanja."
+    ],
+    "cta": "Pošalji poslovni upit",
+    "enquirySubject": "Poslovni upit — Albina"
+  },
+  "footer": {
+    "big": "Nagradi svoje nepce.",
+    "sub": "Nagradite svoje nepce vrhunskim Albina sokovima!",
+    "contact": "Kontakt",
+    "follow": "Prati nas",
+    "explore": "Istraži",
+    "rights": "© ALBINA, CONTINENTAL Grupa",
+    "concept": "Web stranica i ambalaža su dizajnerski koncept, a ne odobreni produkcijski materijal.",
+    "top": "Na vrh"
+  },
+  "product": {
+    "details": "Detalji proizvoda",
+    "type": "Vrsta proizvoda",
+    "packaging": "Ambalaža",
+    "range": "Linija",
+    "volume": "Zapremina",
+    "shelfLife": "Rok trajanja",
+    "barcode": "Barkod",
+    "ingredients": "Sastojci",
+    "fruitContent": "Udio voća",
+    "description": "Opis",
+    "source": "Podaci o proizvodu sa albina.ba",
+    "otherFormats": "Dostupno i kao",
+    "related": "Možda će vam se svidjeti",
+    "enquiry": "Želite {name} na svojim policama?",
+    "enquiryCta": "Pošalji upit",
+    "back": "Svi proizvodi",
+    "family": {
+      "can": "Limenka 330 ml",
+      "carton": "Karton 1 L",
+      "junior": "Junior 200 ml"
+    },
+    "noteIngredients": "Opis i sastojci prikazani su u izvornom obliku sa albina.ba (na engleskom) dok klijent ne potvrdi službeni prijevod."
+  },
+  "pages": {
+    "products": {
+      "title": "Proizvodi",
+      "lead": "Voćni nektari, 100% sok od jabuke, voćni napici od crvenog grožđa i Bitter Soda, u tri porodice pakovanja."
+    },
+    "about": {
+      "title": "Dobrodošli u ALBINU",
+      "intro": "U ALBINI vjerujemo da se sve svodi na male, promišljene svakodnevne odluke — jednostavne poput odluke čime ćete nahraniti svoje tijelo — koje mogu koristiti vašem zdravlju, okolišu i cijeloj planeti.",
+      "p2": "Zato s mnogo strasti stvaramo hranjive proizvode poput naše ukusne ponude voćnih sokova. Pažljivo biramo kvalitetno domaće voće direktno s farme, kako bi vam izbor bio lak. Uvijek koristimo svježe, prave prirodne sastojke umjesto vještačkih zamjena i nikada ne dodajemo konzervanse našim proizvodima. To je samo dio naše posvećenosti promoviranju zdravog načina života.",
+      "p3": "Voćni sokovi postali su sastavni dio ljudske ishrane i u njima uživaju ljudi svih uzrasta, jer pružaju brzu energiju i važne hranjive tvari. Voćni sokovi dobijaju se izdvajanjem pulpe iz voća i najčešće se piju kao napitak ili koriste za aromatiziranje hrane.",
+      "environment2": "Biramo da dodatno smanjimo količinu otpada i zaštitimo prirodu za sebe i buduće generacije mudrim korištenjem materijala.",
+      "familyTitle": "ALBINA porodica",
+      "family1": "ALBINA je prvi brend sokova i pića CONTINENTAL Grupe, pokrenut u Sarajevu, u Bosni i Hercegovini, 2019. godine. I dalje smo jedna od rijetkih domaćih kompanija za proizvodnju sokova. Naš krajnji cilj je da naš brend postane vjerni pratilac budućih generacija.",
+      "family2": "Albina je počela skromno, a sa zahvalnošću i ponosom razvili smo se u regionalno prepoznatljiv brend. Naša ponuda danas uključuje voćne napitke, voćne sokove i negazirana pića. U bliskoj budućnosti planovi razvoja kompanije uključuju preradu voća i povrća u različite gotove proizvode."
+    },
+    "partners": {
+      "title": "Poslovni partneri",
+      "lead": "Trgovci, distributeri i HoReCa partneri: recite nam šta vam treba i poslat ćemo uzorke bilo kojeg Albina proizvoda.",
+      "forumTitle": "Sarajevo Business Forum",
+      "forum": "U maju 2022. godine ALBINA je uzela učešće na prestižnom regionalnom okupljanju Sarajevo Business Forum."
+    },
+    "contact": {
+      "title": "Kontakt",
+      "lead": "Pišite nam ili nas nazovite — za narudžbe, uzorke, partnerstva ili bilo šta o Albini.",
+      "address": "Adresa",
+      "phone": "Telefon",
+      "email": "E-mail",
+      "web": "Web",
+      "write": "Pišite nam"
+    }
+  },
+  "notFound": {
+    "title": "Ova stranica je iscijeđena do kraja.",
+    "cta": "Nazad na početnu"
+  }
+}
