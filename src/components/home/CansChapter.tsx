@@ -6,6 +6,7 @@ import { Link } from "@/i18n/navigation";
 import { gsap, useGSAP, prefersReducedMotion } from "@/lib/gsap";
 import { chapterProducts, descriptor, flavours, fruitShort, getProduct } from "@/data/products";
 import { Blob, FlavourArt } from "@/components/illustrations/Fruit";
+import { CustomCursorTarget } from "@/components/ui/custom-cursor";
 
 const POSE = [-6, 5, -4, 6, -5, 4];
 const BLOB = [0, 1, 2, 0, 1, 2] as const;
@@ -133,26 +134,27 @@ export default function CansChapter() {
               const on = i === active;
               const name = flavours[p.flavour].name[locale];
               return (
-                <button
-                  key={p.slug}
-                  type="button"
-                  onClick={() => select(i)}
-                  aria-pressed={on}
-                  aria-label={name}
-                  className="cc-thumb group flex flex-col items-center gap-1.5 rounded-xl py-2 outline-offset-2 transition-colors duration-300"
-                  style={{ background: on ? "rgb(255 255 255 / 0.22)" : "transparent" }}
-                >
-                  <Image
-                    src={p.image}
-                    alt=""
-                    width={p.width}
-                    height={p.height}
-                    sizes="40px"
-                    loading="lazy"
-                    className={`h-[64px] w-auto transition-transform duration-300 sm:h-[76px] ${on ? "-translate-y-1" : "group-hover:-translate-y-1"}`}
-                  />
-                  <span className={`max-w-full truncate px-0.5 text-[0.68rem] font-semibold leading-tight sm:text-xs ${on ? "underline decoration-2 underline-offset-4" : "opacity-80"}`}>{name}</span>
-                </button>
+                <CustomCursorTarget key={p.slug} className="size-auto w-full min-w-0 text-inherit hover:opacity-100">
+                  <button
+                    type="button"
+                    onClick={() => select(i)}
+                    aria-pressed={on}
+                    aria-label={name}
+                    className="cc-thumb group flex w-full min-w-0 flex-col items-center gap-1.5 rounded-xl py-2 outline-offset-2 transition-colors duration-300"
+                    style={{ background: on ? "rgb(255 255 255 / 0.22)" : "transparent" }}
+                  >
+                    <Image
+                      src={p.image}
+                      alt=""
+                      width={p.width}
+                      height={p.height}
+                      sizes="40px"
+                      loading="lazy"
+                      className={`h-[64px] w-auto transition-transform duration-300 sm:h-[76px] ${on ? "-translate-y-1" : "group-hover:-translate-y-1"}`}
+                    />
+                    <span className={`max-w-full truncate px-0.5 text-[0.68rem] font-semibold leading-tight sm:text-xs ${on ? "underline decoration-2 underline-offset-4" : "opacity-80"}`}>{name}</span>
+                  </button>
+                </CustomCursorTarget>
               );
             })}
           </div>

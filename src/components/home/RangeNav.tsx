@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { scrollToTarget } from "@/lib/lenis";
 import { byFamily, getProduct } from "@/data/products";
+import { CustomCursorTarget } from "@/components/ui/custom-cursor";
 
 type Key = "carton" | "can" | "junior" | "soda";
 
@@ -44,7 +45,8 @@ export default function RangeNav() {
       <ul className="mt-6 grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4">
         {ITEMS.map((it) => (
           <li key={it.key} className="rn-tile">
-            <a
+            <CustomCursorTarget className="block size-auto h-full w-full hover:opacity-100">
+              <a
               href={`#${it.anchor}`}
               onClick={(e) => {
                 const el = document.getElementById(it.anchor);
@@ -87,6 +89,7 @@ export default function RangeNav() {
                 <span className="shrink-0 text-xs font-semibold opacity-80 md:text-sm">{it.count ? t("count", { count: it.count }) : t("sodaNote")}</span>
               </span>
             </a>
+            </CustomCursorTarget>
           </li>
         ))}
       </ul>

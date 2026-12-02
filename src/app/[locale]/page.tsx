@@ -10,6 +10,7 @@ import JuniorChapter from "@/components/home/JuniorChapter";
 import SodaChapter from "@/components/home/SodaChapter";
 import BrandStory from "@/components/home/BrandStory";
 import BusinessCta from "@/components/home/BusinessCta";
+import { CustomCursor } from "@/components/ui/custom-cursor";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -24,8 +25,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  // Follower cursor on the homepage only. It switches itself off for touch
+  // pointers and reduced motion; select-text keeps copy selectable.
   return (
-    <>
+    <CustomCursor color="#E85D0C" className="select-text">
       <Hero />
       <RangeNav />
       <CartonsChapter />
@@ -34,6 +37,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <SodaChapter />
       <BrandStory />
       <BusinessCta />
-    </>
+    </CustomCursor>
   );
 }

@@ -22,6 +22,12 @@
   --color-cherry: #8e0a22;
   --color-silver: #c9ccd2;
 
+  /* shadcn/ui semantic tokens, mapped onto the Albina palette */
+  --color-background: var(--color-paper);
+  --color-foreground: var(--color-ink);
+  --color-muted-foreground: color-mix(in srgb, var(--color-ink) 70%, transparent);
+  --color-border: color-mix(in srgb, var(--color-ink) 18%, transparent);
+
   --font-display: var(--font-barlow), "Arial Narrow", sans-serif;
   --font-sans: var(--font-bricolage), system-ui, sans-serif;
 
