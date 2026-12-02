@@ -5,15 +5,9 @@
 
 import { cn } from "@/lib/utils";
 import { cva, type VariantProps } from "class-variance-authority";
+import type { SpringOptions } from "motion/react";
+import dynamic from "next/dynamic";
 import {
-  motion,
-  type SpringOptions,
-  useMotionValue,
-  useReducedMotion,
-  useSpring,
-} from "motion/react";
-import {
-  type ComponentProps,
   type ComponentPropsWithoutRef,
   createContext,
   type ReactNode,
@@ -23,13 +17,16 @@ import {
   useState,
 } from "react";
 
-type MotionDivAnimate = NonNullable<
-  ComponentProps<typeof motion.div>["animate"]
->;
-
 const DEFAULT_CURSOR_COLOR = "#ff4c24";
 
-const CURSOR_EASE = [0.625, 0.05, 0, 1] as const;
+/**
+ * The animated dot lives in its own chunk with `motion`. It is requested only
+ * when useMousePointer() is true, so touch devices and reduced-motion users
+ * never download it. The wrapper and targets below have no `motion` import.
+ */
+const CustomCursorFollower = dynamic(() => import("./custom-cursor-follower"), {
+  ssr: false,
+});
 
 const customCursorVariants = cva("relative select-none", {
   variants: {
@@ -79,64 +76,29 @@ function useCustomCursorContext() {
   return context;
 }
 
-function hexToRgba(hex: string, alpha: number) {
-  const normalized = hex.replace("#", "");
-
-  if (normalized.length !== 6) {
-    return `rgba(255, 76, 36, ${alpha})`;
-  }
-
-  const red = Number.parseInt(normalized.slice(0, 2), 16);
-  const green = Number.parseInt(normalized.slice(2, 4), 16);
-  const blue = Number.parseInt(normalized.slice(4, 6), 16);
-
-  return `rgba(${red}, ${green}, ${blue}, ${alpha})`;
-}
-
-function resolveCursorAppearance(
-  isHovering: boolean,
-  color: string
-): MotionDivAnimate {
-  if (!isHovering) {
-    return {
-      width: 16,
-      height: 16,
-      borderRadius: 9999,
-      backgroundColor: color,
-      borderColor: color,
-      borderWidth: 1,
-    };
-  }
-
-  return {
-    width: 48,
-    height: 48,
-    borderRadius: 9999,
-    backgroundColor: hexToRgba(color, 0.3),
-    borderColor: color,
-    borderWidth: 1,
-  };
-}
-
-function useCoarsePointer() {
-  const [isCoarsePointer, setIsCoarsePointer] = useState(false);
+/** True for a mouse-like primary pointer (can hover, fine precision) with motion allowed. */
+function useMousePointer() {
+  const [isMousePointer, setIsMousePointer] = useState(false);
 
   useEffect(() => {
-    const mediaQuery = window.matchMedia("(pointer: coarse)");
+    const pointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     const update = () => {
-      setIsCoarsePointer(mediaQuery.matches);
+      setIsMousePointer(pointer.matches && !reduced.matches);
     };
 
     update();
-    mediaQuery.addEventListener("change", update);
+    pointer.addEventListener("change", update);
+    reduced.addEventListener("change", update);
 
     return () => {
-      mediaQuery.removeEventListener("change", update);
+      pointer.removeEventListener("change", update);
+      reduced.removeEventListener("change", update);
     };
   }, []);
 
-  return isCoarsePointer;
+  return isMousePointer;
 }
 
 export interface CustomCursorProps
@@ -163,21 +125,14 @@ function CustomCursor({
   layout = "default",
   ...props
 }: CustomCursorProps) {
-  const prefersReducedMotion = useReducedMotion();
-  const isCoarsePointer = useCoarsePointer();
+  const isMousePointer = useMousePointer();
   const [isHovering, setIsHovering] = useState(false);
-
-  const cursorX = useMotionValue(0);
-  const cursorY = useMotionValue(0);
 
   const springTransition = followTransition ?? {
     damping: followDamping,
     stiffness: followStiffness,
     mass: 0.8,
   };
-
-  const springX = useSpring(cursorX, springTransition);
-  const springY = useSpring(cursorY, springTransition);
 
   const contextValue = useMemo<CustomCursorContextValue>(
     () => ({
@@ -186,49 +141,19 @@ function CustomCursor({
     []
   );
 
-  useEffect(() => {
-    if (isCoarsePointer || prefersReducedMotion) {
-      return;
-    }
-
-    const handlePointerMove = (event: PointerEvent) => {
-      cursorX.set(event.clientX);
-      cursorY.set(event.clientY);
-    };
-
-    window.addEventListener("pointermove", handlePointerMove);
-
-    return () => {
-      window.removeEventListener("pointermove", handlePointerMove);
-    };
-  }, [cursorX, cursorY, isCoarsePointer, prefersReducedMotion]);
-
-  const appearance = resolveCursorAppearance(isHovering, color);
-
   return (
     <CustomCursorContext.Provider value={contextValue}>
       <div
         className={cn(customCursorVariants({ layout, className }))}
         {...props}
       >
-        {isCoarsePointer || prefersReducedMotion ? null : (
-          <motion.div
-            animate={appearance}
-            aria-hidden="true"
-            className="pointer-events-none fixed top-0 left-0 z-[100] border"
-            initial={false}
-            style={{
-              x: springX,
-              y: springY,
-              translateX: "-50%",
-              translateY: "-50%",
-            }}
-            transition={{
-              duration: 0.375,
-              ease: CURSOR_EASE,
-            }}
+        {isMousePointer ? (
+          <CustomCursorFollower
+            color={color}
+            isHovering={isHovering}
+            springTransition={springTransition}
           />
-        )}
+        ) : null}
         {children}
       </div>
     </CustomCursorContext.Provider>

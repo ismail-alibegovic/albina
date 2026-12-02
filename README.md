@@ -28,7 +28,7 @@ Other pages: catalogue with URL-kept filters (`components/products/Catalog.tsx`)
 
 Next.js 15 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · GSAP 3.13 + ScrollTrigger + `@gsap/react` · Lenis 1.3 · next-intl 4 · Playwright.
 
-Motion (`motion/react`) is used only by the shadcn-style `CustomCursor` in `src/components/ui/custom-cursor.tsx`; all scroll and section animation stays on GSAP. `components.json` and `cn()` in `src/lib/utils.ts` follow shadcn conventions, so further shadcn components install into `src/components/ui`.
+Motion (`motion/react`) is used only by the follower dot of the shadcn-style `CustomCursor` (`src/components/ui/custom-cursor.tsx`). The dot lives in `custom-cursor-follower.tsx` and is loaded with `next/dynamic` only when the device has a mouse-like pointer (`(hover: hover) and (pointer: fine)`) and reduced motion is off, so touch devices never download `motion`. All scroll and section animation stays on GSAP. `components.json` and `cn()` in `src/lib/utils.ts` follow shadcn conventions, so further shadcn components install into `src/components/ui`.
 
 No database, authentication, forms backend or commerce. Product data lives in `src/data/products.ts`; copy lives in `src/messages/{bs,en}.json`.
 

@@ -311,3 +311,61 @@ for (const width of [375, 390, 768, 1024, 1440, 1920]) {
     await ctx.close();
   });
 }
+
+test.describe("custom cursor loads only for mouse users", () => {
+  const motionChunk = async (page: Page, path: string, act?: () => Promise<void>) => {
+    const urls = new Set<string>();
+    page.on("request", (req) => {
+      if (req.resourceType() === "script" && req.url().includes("/_next/static/chunks/")) urls.add(req.url());
+    });
+    await page.goto(path);
+    await page.waitForLoadState("networkidle");
+    if (act) await act();
+    await page.waitForTimeout(800);
+    // the motion library is recognisable by a string it always contains
+    const hits: string[] = [];
+    for (const u of urls) {
+      const body = await (await page.request.get(u)).text();
+      if (body.includes("framerAppearId")) hits.push(u);
+    }
+    return hits;
+  };
+  const dot = 'div[aria-hidden="true"].pointer-events-none.fixed.z-\\[100\\]';
+
+  test("desktop with a mouse: motion chunk loads and the dot follows and grows", async ({ browser }) => {
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const page = await ctx.newPage();
+    const loaded = await motionChunk(page, "/en", () => page.mouse.move(700, 450));
+    expect(loaded.length).toBe(1);
+    await expect(page.locator(dot)).toHaveCount(1);
+    await page.locator("#cans").scrollIntoViewIfNeeded();
+    await page.waitForTimeout(800);
+    const box = (await page.locator("#cans").getByRole("button", { name: "Pear", exact: true }).boundingBox())!;
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2, { steps: 6 });
+    await expect.poll(() => page.locator(dot).evaluate((d) => Math.round(d.getBoundingClientRect().width))).toBe(48);
+    await ctx.close();
+  });
+
+  test("touch device: no motion chunk, no dot", async ({ browser }) => {
+    const ctx = await browser.newContext({ viewport: { width: 412, height: 915 }, hasTouch: true, isMobile: true });
+    const page = await ctx.newPage();
+    expect(await motionChunk(page, "/en")).toHaveLength(0);
+    await expect(page.locator(dot)).toHaveCount(0);
+    await ctx.close();
+  });
+
+  test("reduced motion: no motion chunk, no dot", async ({ browser }) => {
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
+    const page = await ctx.newPage();
+    expect(await motionChunk(page, "/en", () => page.mouse.move(600, 400))).toHaveLength(0);
+    await expect(page.locator(dot)).toHaveCount(0);
+    await ctx.close();
+  });
+
+  test("other pages: no motion chunk", async ({ browser }) => {
+    const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const page = await ctx.newPage();
+    expect(await motionChunk(page, "/en/products", () => page.mouse.move(600, 400))).toHaveLength(0);
+    await ctx.close();
+  });
+});
