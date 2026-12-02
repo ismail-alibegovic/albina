@@ -56,7 +56,7 @@ export default function Footer() {
           <LanguageSwitcher className="mt-8 text-xl" />
         </div>
       </div>
-      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-cream/15 px-[var(--gutter)] py-6 text-sm opacity-75">
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 border-t border-cream/15 px-[var(--gutter)] pt-6 pb-[calc(24px+var(--safe-bottom))] text-sm opacity-75">
         <span>{t("rights")}</span>
         <span>{t("concept")}</span>
         <BackToTop label={t("top")} />

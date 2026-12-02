@@ -140,7 +140,7 @@ export default function CansChapter() {
                     onClick={() => select(i)}
                     aria-pressed={on}
                     aria-label={name}
-                    className="cc-thumb group flex w-full min-w-0 flex-col items-center gap-1.5 rounded-xl py-2 outline-offset-2 transition-colors duration-300"
+                    className="cc-thumb tap-target group flex w-full min-w-0 flex-col items-center gap-1.5 rounded-xl py-2 outline-offset-2 transition-colors duration-300"
                     style={{ background: on ? "rgb(255 255 255 / 0.22)" : "transparent" }}
                   >
                     <Image

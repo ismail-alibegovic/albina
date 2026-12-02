@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing, type Locale } from "@/i18n/routing";
@@ -12,6 +12,13 @@ type Params = { locale: string; slug: string };
 
 export function generateStaticParams() {
   return routing.locales.flatMap((locale) => products.map((p) => ({ locale, slug: p.slug })));
+}
+
+/** Status bar takes the product's flavour colour, which is the top of the page. */
+export async function generateViewport({ params }: { params: Promise<Params> }): Promise<Viewport> {
+  const { slug } = await params;
+  const p = getProduct(slug);
+  return p ? { themeColor: flavours[p.flavour].color } : {};
 }
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {

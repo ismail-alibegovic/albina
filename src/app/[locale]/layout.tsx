@@ -50,7 +50,16 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   };
 }
 
-export const viewport: Viewport = { themeColor: "#FB7A15", width: "device-width", initialScale: 1 };
+// The site has one light colour scheme, so the status bar matches the page top
+// (cream on the homepage); inner pages override themeColor with their own top colour.
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  interactiveWidget: "resizes-content",
+  themeColor: "#FFF0CF",
+  colorScheme: "light",
+};
 
 export default async function LocaleLayout({ children, params }: { children: React.ReactNode; params: Promise<{ locale: string }> }) {
   const { locale } = await params;

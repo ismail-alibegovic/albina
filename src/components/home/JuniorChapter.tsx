@@ -65,7 +65,7 @@ export default function JuniorChapter() {
       <ul className="jr-fan relative z-10 mx-auto mt-10 flex max-w-[700px] items-end justify-center gap-[3%] px-[3%] sm:gap-[2%] sm:px-[8%] lg:px-[4%] md:mt-14">
         {items.map((p, i) => (
           <li key={p.slug} className="jr-pack w-[20%] min-w-0 max-w-[150px] sm:w-[23%]" style={{ transform: `translateY(${-FAN[i].lift}%) rotate(${FAN[i].rot}deg)`, transformOrigin: "50% 100%" }}>
-            <Link href={{ pathname: "/products/[slug]", params: { slug: p.slug } }} className="group block outline-offset-4">
+            <Link href={{ pathname: "/products/[slug]", params: { slug: p.slug } }} className="tap-target group block outline-offset-4">
               <Image
                 src={p.image}
                 alt={`Albina Junior ${flavours[p.flavour].name[locale]} 200 ml`}

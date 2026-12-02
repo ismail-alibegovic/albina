@@ -41,14 +41,14 @@ export default function Catalog() {
   return (
     <div>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div role="group" aria-label={t("filterLabel")} className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto px-1 py-1 md:flex-wrap">
+        <div role="group" aria-label={t("filterLabel")} className="no-scrollbar -mx-1 flex gap-2 overflow-x-auto overscroll-x-contain px-1 py-1 md:flex-wrap">
           {FILTER_KEYS.map((f) => (
             <button
               key={f}
               type="button"
               aria-pressed={filter === f}
               onClick={() => choose(f)}
-              className={`min-h-11 shrink-0 whitespace-nowrap rounded-full border-2 border-ink px-4 font-display text-base font-bold uppercase tracking-wide transition-colors duration-200 md:text-lg ${
+              className={`tap-target min-h-11 shrink-0 whitespace-nowrap rounded-full border-2 border-ink px-4 font-display text-base font-bold uppercase tracking-wide transition-colors duration-200 md:text-lg ${
                 filter === f ? "bg-ink text-cream" : "hover:bg-ink/10"
               }`}
             >

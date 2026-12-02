@@ -90,7 +90,7 @@ export default function CartonsChapter() {
                 <span className="sr-only">
                   Albina {flavours[p.flavour].name[locale]} 1 L
                 </span>
-                <span className="block h-full w-full transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:-translate-y-2 motion-reduce:transition-none" style={{ rotate: `${s.rot}deg` }}>
+                <span className="tap-target block h-full w-full transition-transform duration-500 ease-[var(--ease-out-soft)] group-hover:-translate-y-2 motion-reduce:transition-none" style={{ rotate: `${s.rot}deg` }}>
                   <Image src={p.image} alt="" width={p.width} height={p.height} loading="lazy" sizes="(max-width:1024px) 22vw, 11vw" className="product-shadow h-full w-full object-contain" />
                 </span>
               </Link>

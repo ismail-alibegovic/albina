@@ -15,7 +15,7 @@ export default function ProductCard({ product: p, fromCatalog = false }: { produ
     <Link
       href={{ pathname: "/products/[slug]", params: { slug: p.slug } }}
       onClick={fromCatalog ? () => rememberCatalogVisit(p.slug) : undefined}
-      className="group relative flex aspect-[3/4] flex-col overflow-hidden outline-offset-[-6px]"
+      className="tap-target group relative flex aspect-[3/4] flex-col overflow-hidden outline-offset-[-6px]"
       style={{ background: f.color, color: f.ink }}
     >
       <span

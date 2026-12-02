@@ -55,7 +55,7 @@ export default function RangeNav() {
                 scrollToTarget(el);
                 history.replaceState(history.state, "", `#${it.anchor}`);
               }}
-              className="group flex h-full flex-col overflow-hidden outline-offset-4"
+              className="tap-target group flex h-full flex-col overflow-hidden outline-offset-4"
               style={{ background: it.color, color: it.ink }}
             >
               <span className="relative flex h-[clamp(120px,15vw,190px)] items-end justify-center gap-[4%] px-3 pt-4" aria-hidden>

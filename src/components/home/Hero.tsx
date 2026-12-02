@@ -91,7 +91,7 @@ export default function Hero() {
       aria-labelledby="hero-title"
     >
       {/* Copy */}
-      <div className="relative z-20 px-[var(--gutter)] pt-[92px] lg:absolute lg:left-0 lg:top-1/2 lg:w-[50vw] lg:-translate-y-1/2 lg:pt-0">
+      <div className="relative z-20 px-[var(--gutter)] pt-[calc(92px+var(--safe-top))] lg:absolute lg:left-0 lg:top-1/2 lg:w-[50vw] lg:-translate-y-1/2 lg:pt-0">
         <h1 id="hero-title" className="reveal-pending display whitespace-nowrap text-[clamp(3.4rem,17vw,7rem)] lg:text-[min(8.6vw,19svh)]">
           {lines.map((l) => (
             <span key={l} className="hx-line split-line">

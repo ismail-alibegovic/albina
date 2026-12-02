@@ -70,7 +70,7 @@ export default function Header() {
       </a>
       <header
         className="fixed inset-x-0 top-0 z-50 transition-[color,padding,transform] duration-500 ease-[var(--ease-out-soft)]"
-        style={{ color, paddingTop: compact ? 14 : 24, paddingBottom: 14, transform: hidden && !open ? "translateY(-110%)" : "none" }}
+        style={{ color, paddingTop: `calc(${compact ? 14 : 24}px + var(--safe-top))`, paddingBottom: 14, transform: hidden && !open ? "translateY(-110%)" : "none" }}
         onFocusCapture={() => setHidden(false)}
       >
         <div className="flex items-center justify-between gap-6 px-[var(--gutter)]">

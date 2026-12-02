@@ -25,7 +25,7 @@ export default function PageHero({ title, lead, color, light = false, products =
     <section
       ref={ref}
       data-nav={light ? "light" : "dark"}
-      className="relative overflow-hidden px-[var(--gutter)] pb-10 pt-[112px] md:pb-0 md:pt-[140px]"
+      className="relative overflow-hidden px-[var(--gutter)] pb-10 pt-[calc(112px+var(--safe-top))] md:pb-0 md:pt-[calc(140px+var(--safe-top))]"
       style={{ background: color, color: light ? "var(--color-cream)" : "var(--color-ink)" }}
     >
       <div className="relative z-10 grid items-end gap-8 md:grid-cols-12">

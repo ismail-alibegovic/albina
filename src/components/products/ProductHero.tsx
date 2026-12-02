@@ -40,7 +40,7 @@ export default function ProductHero({ product: p }: { product: Product }) {
     <section
       ref={ref}
       data-nav={f.inkIsLight ? "light" : "dark"}
-      className="relative flex min-h-[100svh] flex-col overflow-hidden px-[var(--gutter)] pb-8 pt-[96px] md:block md:min-h-[640px] md:pb-0 md:pt-0 md:h-[100svh]"
+      className="relative flex min-h-[100svh] flex-col overflow-hidden px-[var(--gutter)] pb-8 pt-[calc(96px+var(--safe-top))] md:block md:min-h-[640px] md:pb-0 md:pt-0 md:h-[100svh]"
       style={{ background: f.color, color: f.ink }}
     >
       {/* text */}

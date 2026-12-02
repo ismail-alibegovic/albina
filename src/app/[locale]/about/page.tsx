@@ -1,9 +1,12 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/i18n/routing";
 import { pageMeta } from "@/lib/site";
 import PageHero from "@/components/layout/PageHero";
+
+/** Status bar matches the colour at the top of this page. */
+export const viewport: Viewport = { themeColor: "#FB7A15" };
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;

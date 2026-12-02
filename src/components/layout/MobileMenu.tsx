@@ -57,10 +57,10 @@ export default function MobileMenu({ open, onClose, items }: { open: boolean; on
       aria-modal="true"
       aria-label={t("menu")}
       aria-hidden={!open}
-      className="fixed inset-0 z-[60] flex flex-col overflow-hidden bg-ink text-cream"
+      className="fixed inset-0 z-[60] flex flex-col overflow-hidden overscroll-contain bg-ink text-cream"
       style={{ visibility: "hidden", clipPath: "circle(0% at 92% 4%)" }}
     >
-      <div className="flex items-center justify-between px-[var(--gutter)] pt-6">
+      <div className="flex items-center justify-between px-[var(--gutter)] pt-[calc(24px+var(--safe-top))]">
         <Logo className="h-8 w-auto" ink="var(--color-cream)" />
         <button ref={closeBtn} type="button" onClick={onClose} className="font-display text-lg font-bold uppercase tracking-wider" tabIndex={open ? 0 : -1}>
           {t("close")}
@@ -82,7 +82,7 @@ export default function MobileMenu({ open, onClose, items }: { open: boolean; on
         </div>
         <LanguageSwitcher className="text-xl" />
       </div>
-      <div aria-hidden className="flex h-3 w-full">
+      <div aria-hidden className="flex h-[calc(12px+var(--safe-bottom))] w-full">
         {STRIPES.map((c) => (
           <span key={c} className="flex-1" style={{ background: c }} />
         ))}
