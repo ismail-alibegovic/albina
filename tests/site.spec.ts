@@ -1,15 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { products } from "../src/data/products";
 
-// Skip the one-off branded intro in every test unless a test opts in.
-test.beforeEach(async ({ page }) => {
-  await page.addInitScript(() => {
-    try {
-      if (!sessionStorage.getItem("albina-test-intro")) sessionStorage.setItem("albina-intro", "1");
-    } catch {}
-  });
-});
-
 const ROUTES = [
   "/bs",
   "/en",
@@ -129,27 +120,163 @@ test("catalogue filters update the URL and can be deep-linked", async ({ page })
   await expect(gridLinks(page)).toHaveCount(4);
 });
 
-test("homepage group links open the matching catalogue filter", async ({ page }) => {
+test("hero shows a 1 L carton, a 330 ml can and a Junior pack in the first viewport", async ({ browser }) => {
+  for (const viewport of [{ width: 1440, height: 900 }, { width: 768, height: 1024 }, { width: 390, height: 844 }]) {
+    const ctx = await browser.newContext({ viewport });
+    const page = await ctx.newPage();
+    await page.goto("/en");
+    const packs = page.locator(".hx-pack");
+    await expect(packs).toHaveCount(3);
+    await page.waitForTimeout(1600);
+    const boxes = await packs.evaluateAll((els) =>
+      els.map((e) => {
+        const r = e.getBoundingClientRect();
+        return { top: r.top, bottom: r.bottom, left: r.left, right: r.right, w: r.width, opacity: getComputedStyle(e).opacity, src: e.querySelector("img")!.getAttribute("src") ?? "" };
+      }),
+    );
+    expect(boxes.map((b) => b.src).join(" ")).toMatch(/cartons.*cans.*junior|cartons%2F.*cans%2F.*junior%2F/);
+    for (const b of boxes) {
+      expect(b.opacity, JSON.stringify(viewport)).toBe("1");
+      expect(b.top, JSON.stringify(viewport)).toBeGreaterThanOrEqual(0);
+      expect(b.bottom, JSON.stringify(viewport)).toBeLessThanOrEqual(viewport.height + 2);
+      expect(b.left).toBeGreaterThanOrEqual(0);
+      expect(b.right).toBeLessThanOrEqual(viewport.width);
+      expect(b.w, "pack is large enough to read").toBeGreaterThan(55);
+    }
+    await ctx.close();
+  }
+});
+
+test("range navigation jumps to each family chapter", async ({ page }) => {
+  await page.goto("/en");
+  const nav = page.getByRole("navigation", { name: "The Albina range" });
+  for (const [label, id] of [["1 L cartons", "cartons"], ["330 ml cans", "cans"], ["Junior 200 ml", "junior"], ["Bitter Soda", "bitter-soda"]] as const) {
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.waitForTimeout(600);
+    await nav.getByRole("link", { name: new RegExp(label) }).click();
+        await expect.poll(() => page.evaluate((s) => Math.abs(document.getElementById(s)!.getBoundingClientRect().top), id), { timeout: 4000 }).toBeLessThan(40);
+  }
+});
+
+test("chapter links open the matching catalogue filter or product", async ({ page }) => {
   await page.goto("/bs");
-  await page.locator("#ponuda").getByRole("link", { name: /Pakovanja 1 L/ }).click();
+  await page.locator("#cartons").getByRole("link", { name: "Sva pakovanja od 1 L" }).click();
   await expect(page).toHaveURL(/\/bs\/proizvodi\?family=carton/);
   await expect(gridLinks(page)).toHaveCount(6);
+  await page.goto("/bs");
+  await page.locator("#junior").getByRole("link", { name: "Pogledaj Junior ponudu" }).click();
+  await expect(page).toHaveURL(/family=junior/);
+  await expect(gridLinks(page)).toHaveCount(4);
+  await page.goto("/bs");
+  await page.locator("#cans").getByRole("link", { name: "Sve limenke" }).click();
+  await expect(page).toHaveURL(/family=can/);
+  await page.goto("/bs");
+  await page.locator("#bitter-soda").getByRole("link", { name: "Detalji proizvoda" }).click();
+  await expect(page).toHaveURL(/\/bs\/proizvodi\/bitter-soda-330ml$/);
+});
+
+test("can flavour controls keep name, details, colour and link in sync", async ({ page }) => {
+  await page.goto("/en");
+  const section = page.locator("#cans");
+  await section.scrollIntoViewIfNeeded();
+  const flavourList = [
+    ["Peach", "peach-330ml", "Peach nectar"],
+    ["Red Grape", "red-grape-330ml", "Red grape still drink"],
+    ["Mango", "mango-330ml", "Mango nectar"],
+    ["Orange", "orange-330ml", "Orange nectar"],
+  ];
+  for (const [name, slug, desc] of flavourList) {
+    await section.getByRole("button", { name, exact: true }).click();
+    await expect(section.getByRole("button", { name, exact: true })).toHaveAttribute("aria-pressed", "true");
+    await page.waitForTimeout(800);
+    // exactly one flavour text is visible, and it is the selected one
+    const visible = await section.locator(".cc-text").evaluateAll((els) => els.filter((e) => getComputedStyle(e).visibility !== "hidden" && getComputedStyle(e).opacity === "1").map((e) => e.textContent));
+    expect(visible).toHaveLength(1);
+    expect(visible[0]).toContain(name);
+    expect(visible[0]).toContain(desc);
+    await expect(section.getByRole("link", { name: /Product details/ })).toHaveAttribute("href", new RegExp(`/en/products/${slug}$`));
+    const layers = await section.locator(".cc-layer").evaluateAll((els) => els.filter((e) => getComputedStyle(e).visibility !== "hidden").length);
+    expect(layers).toBe(1);
+  }
+});
+
+test("English homepage has no Bosnian descriptor copy outside packaging art", async ({ page }) => {
+  await page.goto("/en");
+  const text = await page.locator("main").innerText();
+  expect(text).not.toMatch(/Nektar od|Voćni napitak|Gazirano piće/);
+  await page.goto("/bs");
+  expect(await page.locator("main").innerText()).toContain("Nektar od narandže");
+});
+
+test("no pinned sections, stale triggers or scroll lock across navigation", async ({ page }) => {
+  await page.goto("/bs");
+  await expect(page.locator(".pin-spacer")).toHaveCount(0);
+  await page.locator("header").getByRole("link", { name: "Proizvodi" }).click();
+  await expect(page).toHaveURL(/\/bs\/proizvodi$/);
+  expect(await page.evaluate(() => document.documentElement.style.overflow)).toBe("");
+  await page.goBack();
+  await expect(page).toHaveURL(/\/bs$/);
+  await expect(page.locator(".hx-pack").first()).toBeVisible();
+  await page.getByRole("button", { name: "Switch to English" }).first().click();
+  await expect(page).toHaveURL(/\/en$/);
+  await expect(page.locator("#cans")).toBeAttached();
+  await page.locator("header").getByRole("link", { name: "Contact" }).click();
+  await expect(page).toHaveURL(/\/en\/contact$/);
+  await page.waitForTimeout(500);
+  const h = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await expect.poll(() => page.evaluate(() => Math.round(scrollY))).toBeGreaterThan(h - 5);
+});
+
+test("reduced motion shows the complete static composition", async ({ browser }) => {
+  const ctx = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 1280, height: 800 } });
+  const page = await ctx.newPage();
+  await page.goto("/en");
+  for (const sel of [".hx-pack", ".ct-pack", ".jr-pack", ".cc-thumb"]) {
+    const ops = await page.locator(sel).evaluateAll((els) => els.map((e) => getComputedStyle(e).opacity));
+    expect(ops.length, sel).toBeGreaterThan(0);
+    ops.forEach((o) => expect(o, sel).toBe("1"));
+  }
+  await expect(page.locator("#hero-title")).toBeVisible();
+  // the Junior fan is already open
+  const rot = await page.locator(".jr-pack").first().evaluate((e) => getComputedStyle(e).transform);
+  expect(rot).not.toBe("none");
+  await ctx.close();
+});
+
+test("content is visible without JavaScript", async ({ browser }) => {
+  const ctx = await browser.newContext({ javaScriptEnabled: false });
+  const page = await ctx.newPage();
+  await page.goto("/bs");
+  await expect(page.locator("#hero-title")).toBeVisible();
+  for (const sel of [".hx-pack", ".ct-pack", ".jr-pack"]) {
+    const ops = await page.locator(sel).evaluateAll((els) => els.map((e) => getComputedStyle(e).opacity));
+    ops.forEach((o) => expect(o, sel).toBe("1"));
+  }
+  await expect(page.locator("#cans h2")).toBeAttached();
+  await ctx.close();
 });
 
 test("hero CTA goes straight to the catalogue", async ({ page }) => {
   await page.goto("/bs");
-  await page.locator("#hero-title").locator("..").getByRole("link", { name: "Istraži proizvode" }).click();
+  await page.locator("#hero-title").locator("..").getByRole("link", { name: "Istraži cijelu ponudu" }).click();
   await expect(page).toHaveURL(/\/bs\/proizvodi$/);
 });
 
 test("back from a product keeps the filter and scroll position", async ({ page }) => {
   await page.goto("/bs/proizvodi?family=can");
+  await page.waitForLoadState("networkidle");
   await page.mouse.wheel(0, 700);
-  await page.waitForTimeout(900);
+  await expect.poll(() => page.evaluate(() => Math.round(scrollY))).toBeGreaterThan(300);
+  await page.waitForTimeout(600);
   const before = await page.evaluate(() => Math.round(scrollY));
-  expect(before).toBeGreaterThan(300);
-  await gridLinks(page).nth(5).click();
+  // click a card that is already fully on screen, so the click itself does not scroll
+  await page.evaluate(() => {
+    const links = [...document.querySelectorAll<HTMLAnchorElement>("main ul > li > a[href*='/proizvodi/']")];
+    links.find((a) => { const r = a.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; })!.click();
+  });
   await expect(page).toHaveURL(/\/bs\/proizvodi\/[a-z0-9-]+$/);
+  await page.waitForLoadState("networkidle"); // a click before hydration is a full page load
   await page.getByRole("link", { name: /Svi proizvodi/ }).click();
   await expect(page).toHaveURL(/family=can/);
   await expect(gridLinks(page)).toHaveCount(7);
@@ -159,111 +286,6 @@ test("back from a product keeps the filter and scroll position", async ({ page }
   await expect(page).toHaveURL(/\/bs\/proizvodi\/[a-z0-9-]+$/);
   await page.goBack();
   await expect(page).toHaveURL(/family=can/);
-});
-
-test("leaving and re-entering the homepage leaves no stale pins or scroll lock", async ({ page }) => {
-  await page.goto("/bs");
-  await expect(page.locator(".pin-spacer")).toHaveCount(1);
-  await page.locator("header").getByRole("link", { name: "Proizvodi" }).click();
-  await expect(page).toHaveURL(/\/bs\/proizvodi$/);
-  await expect(page.locator(".pin-spacer")).toHaveCount(0);
-  expect(await page.evaluate(() => document.documentElement.style.overflow)).toBe("");
-  await page.goBack();
-  await expect(page).toHaveURL(/\/bs$/);
-  await expect(page.locator(".pin-spacer")).toHaveCount(1);
-  await page.locator("header").getByRole("link", { name: "Kontakt" }).click();
-  await expect(page.locator(".pin-spacer")).toHaveCount(0);
-  // page is scrollable to its end
-  const h = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
-  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-  await expect.poll(() => page.evaluate(() => Math.round(scrollY))).toBeGreaterThan(h - 5);
-});
-
-test("switching language inside the pinned sequence rebuilds it cleanly", async ({ page }) => {
-  await page.goto("/bs");
-  await page.locator("#flavours").scrollIntoViewIfNeeded();
-  await page.waitForTimeout(800);
-  await page.mouse.wheel(0, 900);
-  await page.waitForTimeout(800);
-  await page.mouse.wheel(0, -120); // a small upward scroll brings the header back
-  await page.waitForTimeout(700);
-  await page.locator("header").getByRole("button", { name: "Switch to English" }).click();
-  await expect(page).toHaveURL(/\/en$/);
-  await expect(page.locator(".pin-spacer")).toHaveCount(1);
-  await expect(page.getByRole("navigation", { name: "Choose a flavour" })).toBeAttached();
-  expect(await page.evaluate(() => document.documentElement.style.overflow)).toBe("");
-});
-
-test("flavour index: every flavour can be selected and stays in sync", async ({ page }) => {
-  await page.goto("/bs");
-  await page.locator("#flavours").scrollIntoViewIfNeeded();
-  await page.waitForTimeout(1000); // let smooth scrolling settle before using the index
-  const rail = page.getByRole("navigation", { name: "Odaberi okus" });
-  await expect(rail).toBeVisible();
-  const names = ["Narandža", "Breskva", "Ananas", "Crveno grožđe", "Kruška", "Mango"];
-  for (const i of [3, 0, 5, 1, 4, 2]) {
-    await rail.getByRole("button", { name: names[i] }).click();
-    await expect(rail.getByRole("button", { name: names[i] })).toHaveAttribute("aria-current", "step", { timeout: 6000 });
-    await page.waitForTimeout(900);
-    // the matching scene is the visible one: its can and name are fully opaque
-    const visible = await page.evaluate((idx) => {
-      const scene = document.querySelectorAll<HTMLElement>(".fx-scene")[idx];
-      const can = scene.querySelector<HTMLElement>(".fx-can")!;
-      const word = scene.querySelector<HTMLElement>(".fx-word")!;
-      return [getComputedStyle(can).opacity, getComputedStyle(word).opacity];
-    }, i);
-    expect(visible).toEqual(["1", "1"]);
-  }
-  await page.getByRole("button", { name: "Preskoči na ponudu ↓" }).click();
-  await expect(page.locator("#groups-title")).toBeInViewport({ timeout: 5000 });
-});
-
-test("reduced motion shows every flavour as a static panel", async ({ browser }) => {
-  const ctx = await browser.newContext({ reducedMotion: "reduce", viewport: { width: 1280, height: 800 } });
-  const page = await ctx.newPage();
-  await page.goto("/en");
-  await expect(page.locator(".fx")).not.toHaveClass(/is-enhanced/);
-  await expect(page.locator(".pin-spacer")).toHaveCount(0);
-  const heights = await page.locator(".fx-scene").evaluateAll((els) => els.map((e) => e.getBoundingClientRect().height));
-  expect(heights).toHaveLength(6);
-  heights.forEach((h) => expect(h).toBeGreaterThanOrEqual(790));
-  await expect(page.locator("#hero-title")).toBeVisible();
-  await ctx.close();
-});
-
-test("content is visible without JavaScript", async ({ browser }) => {
-  const ctx = await browser.newContext({ javaScriptEnabled: false });
-  const page = await ctx.newPage();
-  await page.goto("/bs");
-  await expect(page.locator("#hero-title")).toBeVisible();
-  await expect(page.locator("#groups-title")).toBeAttached();
-  await expect(page.locator(".intro")).toBeHidden();
-  await ctx.close();
-});
-
-test("the intro never blocks the page", async ({ page }) => {
-  await page.addInitScript(() => {
-    sessionStorage.setItem("albina-test-intro", "1");
-    sessionStorage.removeItem("albina-intro");
-  });
-  await page.goto("/bs");
-  await expect(page.locator(".intro")).toBeHidden({ timeout: 2500 });
-  await expect(page.locator("html")).not.toHaveClass(/show-intro/);
-});
-
-test("mobile flavour slider swipes and syncs its controls @mobile", async ({ page, isMobile }) => {
-  test.skip(!isMobile, "mobile only");
-  await page.goto("/bs");
-  await expect(page.locator(".pin-spacer")).toHaveCount(0);
-  const track = page.locator("#flavours ul[aria-roledescription=carousel]");
-  await track.scrollIntoViewIfNeeded();
-  await page.getByRole("button", { name: "Sljedeći okus" }).click();
-  await expect(page.getByRole("button", { name: "Breskva" })).toHaveAttribute("aria-current", "step");
-  await page.getByRole("button", { name: "Kruška" }).click();
-  await expect(page.getByRole("button", { name: "Kruška" })).toHaveAttribute("aria-current", "step");
-  // native horizontal swipe
-  await track.evaluate((el) => el.scrollBy({ left: -el.clientWidth, behavior: "instant" }));
-  await expect(page.getByRole("button", { name: "Crveno grožđe" })).toHaveAttribute("aria-current", "step");
 });
 
 test("mobile menu opens and closes @mobile", async ({ page, isMobile }) => {

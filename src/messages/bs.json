@@ -16,57 +16,6 @@
     "switchTo": "Switch to English",
     "homeLabel": "Albina — početna"
   },
-  "intro": {
-    "label": "Albina se učitava"
-  },
-  "hero": {
-    "headline": [
-      "Svijet",
-      "pun okusa."
-    ],
-    "lead": "Albina, brend iz Sarajeva: voćni nektari, sokovi i Bitter Soda u limenci, kartonu i Junior pakovanju.",
-    "cta": "Istraži proizvode",
-    "partners": "Za poslovne partnere",
-    "canLabel": "Albina nektar od narandže, limenka 330 ml"
-  },
-  "flavours": {
-    "title": "Okusi u limenci od 330 ml",
-    "indicator": "Odaberi okus",
-    "details": "Detalji proizvoda",
-    "skip": "Preskoči na ponudu",
-    "prev": "Prethodni okus",
-    "next": "Sljedeći okus",
-    "fruitContent": "Udio voća",
-    "shelfLife": "Rok trajanja",
-    "volume": "Zapremina",
-    "months": "12 mjeseci",
-    "position": "{current} od {total}"
-  },
-  "groups": {
-    "title": "Pronađi svoju Albinu",
-    "lead": "Odaberi grupu i pogledaj sve okuse u njoj.",
-    "can": {
-      "title": "Limenke 330 ml",
-      "text": "Šest voćnih okusa i Bitter Soda u vitkoj aluminijskoj limenci.",
-      "cta": "Pogledaj limenke"
-    },
-    "carton": {
-      "title": "Pakovanja 1 L",
-      "text": "Nektari, voćni napitak od grožđa i 100% sok od jabuke u Tetra Prisma pakovanju.",
-      "cta": "Pogledaj pakovanja od 1 L"
-    },
-    "junior": {
-      "title": "Albina Junior 200 ml",
-      "text": "Narandža, breskva, ananas i crveno grožđe u kartonu od 200 ml.",
-      "cta": "Pogledaj Junior"
-    },
-    "soda": {
-      "title": "Bitter Soda",
-      "text": "Gazirano bezalkoholno piće u limenci od 330 ml, obojeno koncentratom soka od crne mrkve.",
-      "cta": "Otkrij Bitter Sodu"
-    },
-    "count": "{count, plural, one {# proizvod} few {# proizvoda} other {# proizvoda}}"
-  },
   "story": {
     "title": "Iz Sarajeva, od 2019.",
     "text": "ALBINA je prvi brend sokova i pića CONTINENTAL Grupe, pokrenut u Sarajevu 2019. godine. Danas u ponudi ima voćne nektare, 100% sok od jabuke, voćne napitke od crvenog grožđa i Bitter Sodu.",
@@ -188,5 +137,53 @@
   "notFound": {
     "title": "Ova stranica je iscijeđena do kraja.",
     "cta": "Nazad na početnu"
+  },
+  "hero": {
+    "headline": [
+      "Svijet",
+      "pun okusa."
+    ],
+    "lead": "Albina iz Sarajeva: voćni nektari, sokovi i Bitter Soda u pakovanjima od 1 L, limenkama od 330 ml i Junior pakovanjima od 200 ml.",
+    "cta": "Istraži cijelu ponudu",
+    "partners": "Poslovna saradnja",
+    "packsLabel": "Albina 100% sok od jabuke 1 L, limenka crvenog grožđa 330 ml i Junior narandža 200 ml"
+  },
+  "range": {
+    "title": "Albina ponuda",
+    "carton": "Pakovanja 1 L",
+    "can": "Limenke 330 ml",
+    "junior": "Junior 200 ml",
+    "soda": "Bitter Soda",
+    "count": "{count, plural, one {# proizvod} few {# proizvoda} other {# proizvoda}}",
+    "sodaNote": "Gazirano, 330 ml"
+  },
+  "cartons": {
+    "kicker": "Pakovanja 1 L",
+    "title": "Šest okusa, po jedan litar.",
+    "text": "Voćni nektari, voćni napitak od crvenog grožđa i 100% sok od jabuke u Tetra Prisma pakovanju od 1 L s čepom.",
+    "cta": "Sva pakovanja od 1 L"
+  },
+  "cans": {
+    "kicker": "Limenke 330 ml",
+    "title": "Odaberi okus.",
+    "text": "Šest voćnih okusa u vitkoj aluminijskoj limenci od 330 ml.",
+    "choose": "Odaberi okus",
+    "details": "Detalji proizvoda",
+    "fruitContent": "Udio voća",
+    "shelfLife": "Rok trajanja",
+    "months": "12 mjeseci",
+    "cta": "Sve limenke"
+  },
+  "junior": {
+    "kicker": "Albina Junior",
+    "title": "Četiri okusa, po 200 ml.",
+    "text": "Narandža, breskva, crveno grožđe i ananas u Tetra Brik kartonu od 200 ml.",
+    "cta": "Pogledaj Junior ponudu"
+  },
+  "soda": {
+    "kicker": "Bitter Soda",
+    "title": "Nešto gazirano.",
+    "text": "Gazirano bezalkoholno piće u limenci od 330 ml, obojeno koncentratom soka od crne mrkve.",
+    "cta": "Detalji proizvoda"
   }
 }

@@ -18,7 +18,8 @@ Everything below must be confirmed by Albina / CONTINENTAL Grupa before this con
 | --- | --- |
 | "Svijet pun okusa." / "A world of flavour." | Hero headline — proposed campaign line, not an existing Albina slogan |
 | "Albina, brend iz Sarajeva: …" | Hero sentence — facts verified (brand launched in Sarajevo; range and pack types), wording proposed |
-| "Pronađi svoju Albinu", "Albina u vašoj ponudi.", "Iz Sarajeva, od 2019.", group descriptions | Homepage headings and short texts — facts verified, wording proposed |
+| Chapter headings: "Šest okusa, po jedan litar." / "Six flavours, one litre each.", "Odaberi okus." / "Pick a flavour.", "Četiri okusa, po 200 ml." / "Four flavours, 200 ml each.", "Nešto gazirano." / "Something sparkling.", "Albina u vašoj ponudi.", "Iz Sarajeva, od 2019." | Homepage — facts verified (counts, volumes, pack types), wording proposed |
+| English product descriptors ("Orange nectar", "Red grape still drink", "100% apple juice", "Carbonated soft drink"…) | Derived from the verified classification; Bosnian pages use the text printed on the packaging |
 | Business text ("poslat ćemo uzorke … naš tim brzo odgovara na svaki upit") | Condensed from the official "Samples free" and "Customer support" copy |
 | Partners page lead, product enquiry text | Proposed wording |
 | 404 page line | Not-found page |

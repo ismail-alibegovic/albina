@@ -16,57 +16,6 @@
     "switchTo": "Prebaci na bosanski",
     "homeLabel": "Albina — home"
   },
-  "intro": {
-    "label": "Albina is loading"
-  },
-  "hero": {
-    "headline": [
-      "A world",
-      "of flavour."
-    ],
-    "lead": "Albina, a brand from Sarajevo: fruit nectars, juices and Bitter Soda in cans, cartons and Junior packs.",
-    "cta": "Explore products",
-    "partners": "For business partners",
-    "canLabel": "Albina Orange nectar, 330 ml can"
-  },
-  "flavours": {
-    "title": "Flavours in the 330 ml can",
-    "indicator": "Choose a flavour",
-    "details": "Product details",
-    "skip": "Skip to the range",
-    "prev": "Previous flavour",
-    "next": "Next flavour",
-    "fruitContent": "Fruit content",
-    "shelfLife": "Shelf life",
-    "volume": "Volume",
-    "months": "12 months",
-    "position": "{current} of {total}"
-  },
-  "groups": {
-    "title": "Find your Albina",
-    "lead": "Pick a group to see every flavour in it.",
-    "can": {
-      "title": "330 ml cans",
-      "text": "Six fruit flavours and Bitter Soda in a sleek aluminium can.",
-      "cta": "See the cans"
-    },
-    "carton": {
-      "title": "1 L cartons",
-      "text": "Nectars, a red grape still drink and 100% apple juice in a Tetra Prisma carton.",
-      "cta": "See the 1 L cartons"
-    },
-    "junior": {
-      "title": "Albina Junior 200 ml",
-      "text": "Orange, peach, pineapple and red grape in a 200 ml carton.",
-      "cta": "See Junior"
-    },
-    "soda": {
-      "title": "Bitter Soda",
-      "text": "A carbonated soft drink in a 330 ml can, coloured with black carrot juice concentrate.",
-      "cta": "Discover Bitter Soda"
-    },
-    "count": "{count, plural, one {# product} other {# products}}"
-  },
   "story": {
     "title": "From Sarajevo, since 2019.",
     "text": "ALBINA is the first juice and beverage brand of CONTINENTAL Grupa, launched in Sarajevo in 2019. Its range now includes fruit nectars, 100% apple juice, red grape still drinks and Bitter Soda.",
@@ -188,5 +137,53 @@
   "notFound": {
     "title": "This page has been squeezed dry.",
     "cta": "Back to the homepage"
+  },
+  "hero": {
+    "headline": [
+      "A world",
+      "of flavour."
+    ],
+    "lead": "Albina from Sarajevo: fruit nectars, juices and Bitter Soda in 1 L cartons, 330 ml cans and 200 ml Junior packs.",
+    "cta": "Explore the full range",
+    "partners": "Business partnerships",
+    "packsLabel": "Albina 100% Apple 1 L carton, Red Grape 330 ml can and Junior Orange 200 ml carton"
+  },
+  "range": {
+    "title": "The Albina range",
+    "carton": "1 L cartons",
+    "can": "330 ml cans",
+    "junior": "Junior 200 ml",
+    "soda": "Bitter Soda",
+    "count": "{count, plural, one {# product} other {# products}}",
+    "sodaNote": "Carbonated, 330 ml"
+  },
+  "cartons": {
+    "kicker": "1 L cartons",
+    "title": "Six flavours, one litre each.",
+    "text": "Fruit nectars, a red grape still drink and 100% apple juice in a 1 L Tetra Prisma carton with a screw cap.",
+    "cta": "See all 1 L cartons"
+  },
+  "cans": {
+    "kicker": "330 ml cans",
+    "title": "Pick a flavour.",
+    "text": "Six fruit flavours in a sleek 330 ml aluminium can.",
+    "choose": "Choose a flavour",
+    "details": "Product details",
+    "fruitContent": "Fruit content",
+    "shelfLife": "Shelf life",
+    "months": "12 months",
+    "cta": "See all cans"
+  },
+  "junior": {
+    "kicker": "Albina Junior",
+    "title": "Four flavours, 200 ml each.",
+    "text": "Orange, peach, red grape and pineapple in a 200 ml Tetra Brik carton.",
+    "cta": "See the Junior range"
+  },
+  "soda": {
+    "kicker": "Bitter Soda",
+    "title": "Something sparkling.",
+    "text": "A carbonated soft drink in a 330 ml can, coloured with black carrot juice concentrate.",
+    "cta": "Product details"
   }
 }

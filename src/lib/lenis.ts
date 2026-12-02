@@ -9,10 +9,12 @@ export const getLenis = () => instance;
 
 /** Scroll to an element or y position, through Lenis when it is running. */
 export function scrollToTarget(target: HTMLElement | number, offset = 0) {
+  // Always resolve an absolute position from the live layout, so a stale
+  // internal Lenis position (after a native jump) cannot skew the target.
+  const y = typeof target === "number" ? target + offset : target.getBoundingClientRect().top + window.scrollY + offset;
   if (instance) {
-    instance.scrollTo(target, { offset, duration: 1.4 });
+    instance.scrollTo(y, { duration: 1.2 });
     return;
   }
-  const y = typeof target === "number" ? target : target.getBoundingClientRect().top + window.scrollY + offset;
   window.scrollTo({ top: y, behavior: "smooth" });
 }

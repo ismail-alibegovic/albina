@@ -12,14 +12,14 @@ export default function BackToCatalog({ slug, label, className }: { slug: string
   const [entry, setEntry] = useState<ReturnType<typeof readCatalogVisit>>(null);
   useEffect(() => setEntry(readCatalogVisit()), []);
   const family = entry ? new URLSearchParams(entry.url.split("?")[1] ?? "").get("family") : null;
-  const cameFromCatalog = entry?.slug === slug;
 
   return (
     <Link
       href={family ? { pathname: "/products", query: { family } } : "/products"}
       className={className}
       onClick={(e) => {
-        if (cameFromCatalog && window.history.length > 1) {
+        // read at click time: the effect above may not have run yet
+        if (readCatalogVisit()?.slug === slug && window.history.length > 1) {
           e.preventDefault();
           window.history.back();
         }

@@ -7,7 +7,6 @@ import { routing, localeDirection } from "@/i18n/routing";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import SmoothScroll from "@/components/motion/SmoothScroll";
-import Intro, { introScript } from "@/components/motion/Intro";
 import { INDEXABLE, SITE_URL } from "@/lib/site";
 import "../globals.css";
 
@@ -57,16 +56,14 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const { locale } = await params;
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
-  const t = await getTranslations({ locale, namespace: "intro" });
 
   return (
     <html lang={locale} dir={localeDirection(locale)} className={`${barlow.variable} ${bricolage.variable}`} suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: introScript }} />
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
       </head>
       <body>
         <NextIntlClientProvider>
-          <Intro label={t("label")} />
           <SmoothScroll />
           <Header />
           <main id="main">{children}</main>

@@ -8,17 +8,21 @@ A presentation concept for **Albina** (CONTINENTAL Grupa, Sarajevo): a bilingual
 
 ## What is in the demo
 
-The homepage has five parts, in this order:
+The homepage introduces the whole range in this order. Nothing is pinned; each chapter animates only within its own scroll range.
 
-| Part | Component | Notes |
+| Part | Component | What it does |
 | --- | --- | --- |
-| Hero | `components/home/Hero.tsx` | "SVIJET PUN OKUSA." / "A world of flavour.", orange can beside the headline, primary CTA straight to the catalogue, secondary link for business partners. Side-by-side from 1024 px, stacked below. Very gentle pointer parallax on desktop only |
-| Flavour sequence | `components/home/FlavourExperience.tsx` | **≥ 1024 px:** pinned, scroll-scrubbed hand-over of one can at a time through six 330 ml flavours (≈ 3.2 screens of scroll). Labelled flavour index with large targets, "Skip to the range" link. No snapping while a flavour is on screen; a stop in the middle of a hand-over completes it in the scroll direction. **< 1024 px:** horizontal swipe slider with name, prev/next and an index |
-| Find your Albina | `components/home/ProductGroups.tsx` | 2 × 2 entries (330 ml cans, 1 L cartons, Junior 200 ml, Bitter Soda) linking to the matching catalogue filter or product |
-| Brand note | `components/home/BrandStory.tsx` | One verified paragraph and a link to About |
-| Business | `components/home/BusinessCta.tsx` | Dark green; e-mail enquiry and link to the partnerships page |
+| Hero | `components/home/Hero.tsx` | Cream stage with one pack from each family: 100% Apple 1 L carton behind, Red Grape 330 ml can leaning in, Junior Orange 200 ml in front. Short staggered entrance, small depth parallax on scroll, pointer parallax ≤ 14 px on desktop. CTA "Explore the full range", quieter "Business partnerships" link. Side by side from 1024 px, stacked below |
+| Range navigation | `components/home/RangeNav.tsx` | Four tiles with real pack thumbnails (1 L, 330 ml, Junior, Bitter Soda) that jump to the chapters below |
+| 1 L cartons | `components/home/CartonsChapter.tsx` | Six cartons rise one after another onto a shared floor line (back row, then front row) |
+| 330 ml cans | `components/home/CansChapter.tsx` | One stage with flavour buttons made from the can artwork. A change runs one short timeline: old name and can leave, background follows, new can and name arrive. No pinning, no autoplay |
+| Junior 200 ml | `components/home/JuniorChapter.tsx` | Four packs open from a stack into a labelled fan while the section scrolls into view; fruit drifts slowly |
+| Bitter Soda | `components/home/SodaChapter.tsx` | Short red scene; circles from the pack drift upwards with scroll |
+| Brand note, business | `BrandStory.tsx`, `BusinessCta.tsx` | Unchanged in structure |
 
-Other pages: catalogue with URL-kept filters (`components/products/Catalog.tsx`), 17 product pages per language, About, Partnerships, Contact. The intro (`components/motion/Intro.tsx`) lasts ≈1 s, runs once per session, and is removed by an inline script after 1.8 s even if JavaScript bundles fail.
+The static state of every chapter is its final composition, which is what reduced-motion and no-JavaScript visitors see. Hero content that animates in is pre-hidden only when JavaScript runs and motion is allowed; a CSS fail-safe reveals it after 2 s if scripts never start.
+
+Other pages: catalogue with URL-kept filters (`components/products/Catalog.tsx`), 17 product pages per language, About, Partnerships, Contact. There is no intro screen.
 
 ## Stack
 
@@ -73,7 +77,7 @@ npm run test:e2e
 
 If Playwright's own browser is not installed, point it at any Chromium: `PW_CHROMIUM=/path/to/chrome npm run test:e2e`.
 
-Coverage: all 12 localised routes with canonical/hreflang/noindex/OG checks, robots.txt and sitemap.xml, 404s, all 17 product pages and their barcodes, Bosnian titles and consistent classification, no doubled volume labels, language switching (on a product page and inside the pinned sequence), catalogue filters in the URL and deep links from the homepage, back from a product to the same filter and scroll position, browser Back/Forward, no stale pin spacers or scroll lock after navigation, every flavour index button, the skip link, reduced motion, no-JS rendering, the intro fail-safe, the mobile slider and menu, and no horizontal overflow at 375, 390, 768, 1024, 1440 and 1920 px. Set `EXPECT_SITE_URL` to also assert the absolute origin.
+Coverage: all 12 localised routes with canonical/hreflang/noindex/OG checks, robots.txt and sitemap.xml, 404s, all 17 product barcodes, Bosnian titles and consistent classification, catalogue filters in the URL, back from a product to the same filter and scroll position (also under parallel load), the hero showing a carton, a can and a Junior pack fully inside the first viewport at 1440, 768 and 390 px, range navigation to every chapter, chapter links to the right filter or product, can flavour buttons keeping name, descriptor, link and stage in sync with exactly one name visible, no Bosnian descriptors on the English homepage, no pinned sections or scroll lock across navigation and language switching, reduced motion and no-JS showing the complete compositions, the mobile menu, and no horizontal overflow at 375–1920 px. Set `EXPECT_SITE_URL` to also assert the absolute origin.
 
 ### Visual QA scripts
 
@@ -81,7 +85,7 @@ Coverage: all 12 localised routes with canonical/hreflang/noindex/OG checks, rob
 node scripts/screens.mjs http://localhost:3200
 ```
 
-Also: `scripts/shots.mjs` (scroll-through contact sheets), `scripts/fx-frames.mjs` (flavour sequence frames captured *while moving*, a stop mid-hand-over, fast scroll down and up), `scripts/slider-frames.mjs` (mobile swipe frames and the reduced-motion view), `scripts/pages.mjs` (catalogue and product pages at several widths), `scripts/check-modes.mjs` (intro, reduced motion, no JavaScript), `scripts/og.mjs` (Open Graph image from the live hero).
+Also: `scripts/chapters.mjs` (hero and every chapter at one width, approached gradually, with overflow/pin/error check), `scripts/motion-frames.mjs` (hero entrance, carton reveal, a can flavour switch and the Junior fan captured mid-animation), `scripts/shots.mjs` (scroll-through contact sheets), `scripts/pages.mjs` (catalogue and product pages), `scripts/og.mjs` (Open Graph image from the live hero).
 
 ## SEO and environments
 

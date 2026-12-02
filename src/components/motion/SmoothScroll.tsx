@@ -21,14 +21,22 @@ export default function SmoothScroll() {
     const onPop = () => {
       popped.current = true;
     };
-    let t = 0;
+    // Save on every frame that scrolled. Key and position are captured at the
+    // moment of the event, so a click right after scrolling never loses them
+    // and a write can never land under the next page's URL.
+    let pending: [string, number] | null = null;
+    let raf = 0;
     const save = () => {
-      window.clearTimeout(t);
-      t = window.setTimeout(() => {
+      pending = [keyFor(), Math.round(window.scrollY)];
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        if (!pending) return;
         try {
-          sessionStorage.setItem(keyFor(), String(Math.round(window.scrollY)));
+          sessionStorage.setItem(pending[0], String(pending[1]));
         } catch {}
-      }, 120);
+        pending = null;
+      });
     };
     window.addEventListener("popstate", onPop);
     window.addEventListener("scroll", save, { passive: true });
@@ -46,6 +54,7 @@ export default function SmoothScroll() {
     return () => {
       window.removeEventListener("popstate", onPop);
       window.removeEventListener("scroll", save);
+      cancelAnimationFrame(raf);
       if (tick) gsap.ticker.remove(tick);
       lenis?.destroy();
       setLenis(null);

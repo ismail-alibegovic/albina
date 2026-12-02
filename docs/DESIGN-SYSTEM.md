@@ -42,7 +42,9 @@ Flat geometric fruit from the packaging vocabulary: circles, almond leaves with 
 
 ## Homepage rhythm
 
-One loud moment, then calm: orange hero → flavour sequence (the only pinned, scroll-driven scene) → cream "Find your Albina" grid → short brand note on paper → dark green business invitation → footer. Products are not repeated in several giant sections; the full range lives in the catalogue.
+The homepage introduces the whole range, not one format: mixed-pack hero (cream) → compact range navigation (paper) → 1 L chapter (cream, grounded group) → 330 ml chapter (flavour colour, interactive) → Junior chapter (grape purple, playful fan) → Bitter Soda (deep red, short) → brand note (paper) → business (dark green) → footer. Each chapter uses a different composition: a shelf, a single-product stage with controls, a fan, a disc with circles. None is pinned.
+
+Relative pack scale wherever families appear together: 1 L carton 100 %, 330 ml can ≈ 70 %, Junior ≈ 57 % of the carton height (hero); thumbnails are sized per tile for legibility.
 
 ## Voice
 
@@ -54,12 +56,11 @@ One loud moment, then calm: orange hero → flavour sequence (the only pinned, s
 
 | Pattern | Where | Rule |
 | --- | --- | --- |
-| Masked line reveal | Headlines | Lines rise out of a mask with a slight rotation, `expo.out` |
-| Scrubbed sequence | Flavour experience (≥ 1024 px) | One timeline. Each flavour holds still for 1.4 units, then a 0.8-unit hand-over: old name, copy and fruit leave first (≈30 % of the hand-over), the old can lifts 7 % and fades, the background shifts through the middle, the new can rises 8 % into place, and the new name arrives only after the old one is gone. No snapping during holds; a stop mid-hand-over finishes it in the scroll direction |
-| Swipe slider | Flavour experience (< 1024 px) | Native scroll-snap; the next slide peeks in; the active can settles from a slight tilt |
-| Parallax | Hero, brand note | Small offsets only (≤ 12 %); pointer parallax ≤ 18 px, desktop only |
-| Entrances | Groups, brand note, business, inner-page heroes | Opacity + short translate, once; never `visibility`, so content stays clickable and findable |
-| Idle float | Hero can, product-page pack | Slow sine yoyo, ±8 px |
+| Staggered entrance | Hero | Headline lines rise from a mask, then carton, can and Junior settle (y 70 px, small rotation, ≈0.9 s each, 0.12 s apart). No looping movement |
+| Sequential reveal | 1 L chapter | Floor line and disc first, then cartons back row → front row, once, when the stage reaches 78 % of the viewport |
+| Selected-flavour swap | 330 ml chapter | Old name/details fade out first (0.22 s), old can lifts and fades (0.3 s), background shifts (0.45 s), new can rises and new name arrives after the old one is gone |
+| Scroll-linked fan | Junior chapter | Packs open from a stack into a fan between "top 88 %" and "top 40 %"; scrubbed, never pinned |
+| Drift | Bitter Soda circles, chapter fruit | Small scrubbed vertical drift only |
 | Route transition | `app/[locale]/template.tsx` | One orange band lifts off in 0.42 s; never on first load |
 
-All motion is disabled under `prefers-reduced-motion`, and the page is complete without JavaScript.
+All motion is disabled under `prefers-reduced-motion`; every chapter's static state is its finished composition, and the page is complete without JavaScript.

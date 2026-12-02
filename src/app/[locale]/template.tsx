@@ -18,7 +18,7 @@ export default function Template({ children }: { children: React.ReactNode }) {
         navigated = sessionStorage.getItem("albina-nav") === "1";
         sessionStorage.setItem("albina-nav", "1");
       } catch {}
-      if (!navigated || prefersReducedMotion() || document.documentElement.classList.contains("show-intro")) return;
+      if (!navigated || prefersReducedMotion()) return;
       gsap.fromTo(
         el,
         { display: "block", yPercent: 0 },

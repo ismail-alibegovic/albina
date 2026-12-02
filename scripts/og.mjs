@@ -6,6 +6,6 @@ const p = await b.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleF
 await p.addInitScript(() => sessionStorage.setItem("albina-intro", "1"));
 await p.goto(`${base}/en`, { waitUntil: "networkidle" });
 await p.waitForTimeout(2600);
-await p.addStyleTag({ content: "header, .h-ui { display: none !important; }" });
+await p.addStyleTag({ content: "header, .hx-ui { display: none !important; }" });
 await p.screenshot({ path: "public/assets/og/albina-og.jpg", type: "jpeg", quality: 86 });
 await b.close();

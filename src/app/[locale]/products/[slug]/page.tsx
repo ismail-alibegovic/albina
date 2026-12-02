@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing, type Locale } from "@/i18n/routing";
-import { contact, denomination, denominationLabel, flavours, getProduct, otherFormats, products, related } from "@/data/products";
+import { contact, descriptor, denomination, denominationLabel, flavours, getProduct, otherFormats, products, related } from "@/data/products";
 import { pageMeta } from "@/lib/site";
 import ProductHero from "@/components/products/ProductHero";
 import ProductDetails from "@/components/products/ProductDetails";
@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const loc = locale as Locale;
   const name = flavours[p.flavour].name[loc];
   const title = `${name} — ${t(`family.${p.family}`)} ${p.volume}`;
-  const description = `${denominationLabel[denomination[p.slug]][loc]}, ${p.volume}. ${p.packDescriptor}.`;
+  const description = `${denominationLabel[denomination[p.slug]][loc]}, ${p.volume}. ${descriptor(p, loc)}.`;
   return pageMeta({
     locale: loc,
     href: { pathname: "/products/[slug]", params: { slug } },

@@ -96,7 +96,7 @@ body {
   max-width: 34em;
 }
 
-/* Words split by TextReveal */
+/* Masked headline lines (hero) */
 .split-line {
   display: block;
   overflow: clip;
@@ -150,34 +150,7 @@ body {
   background-size: 100% 2px;
 }
 
-/* ───────────────────────── Intro (only shown when <html> has .show-intro) */
-.intro {
-  display: none;
-}
-html.show-intro .intro {
-  display: grid;
-}
-html.show-intro body {
-  overflow: hidden;
-}
 
-/* ───────────────────────── Flavour experience progressive enhancement
-   Without JS (or with reduced motion) the six scenes stack as full-height
-   coloured panels. With JS the stage is pinned and scenes overlap. */
-.fx-scene {
-  position: relative;
-  min-height: 100svh;
-}
-.fx.is-enhanced .fx-stage {
-  height: 100svh;
-  overflow: hidden;
-}
-.fx.is-enhanced .fx-scene {
-  position: absolute;
-  inset: 0;
-  min-height: 0;
-  background: transparent !important;
-}
 
 /* Product imagery: soft contact shadow rendered by CSS so cut-outs stay clean */
 .product-shadow {
@@ -211,6 +184,19 @@ html.show-intro body {
    so there is no flash before GSAP takes over. */
 @media (prefers-reduced-motion: no-preference) {
   html.js .reveal-pending .split-inner {
-    transform: translateY(110%) rotate(4deg);
+    transform: translateY(110%);
+    animation: reveal-failsafe 0.01s 2s forwards;
+  }
+  html.js .pre-hide {
+    opacity: 0;
+    animation: reveal-failsafe 0.01s 2s forwards;
+  }
+}
+/* If scripts never run, pre-hidden hero content still appears after 2 s.
+   Once GSAP has animated, the end state is identical, so this is harmless. */
+@keyframes reveal-failsafe {
+  to {
+    opacity: 1;
+    transform: none;
   }
 }

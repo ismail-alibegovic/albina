@@ -599,16 +599,6 @@ export const related = (p: Product, n = 4) => {
   return [...pool.slice(start), ...pool.slice(0, start)].slice(0, n);
 };
 
-/** The six fruit flavours used in the homepage scroll sequence (330 ml cans). */
-export const sequenceSlugs = [
-  "orange-330ml",
-  "peach-330ml",
-  "pineapple-330ml",
-  "red-grape-330ml",
-  "pear-330ml",
-  "mango-330ml",
-] as const;
-
 export const contact = {
   company: "CONTINENTAL Grupa",
   street: "Branilaca Šipa 10",
@@ -692,3 +682,28 @@ export const displayLines = (name: string, max = 10) => {
   }
   return best;
 };
+
+/**
+ * Short product descriptor in the visitor's language. Bosnian uses the text
+ * printed on the packaging ("Nektar od narandže"); English is derived from the
+ * same verified classification ("Orange nectar"), never invented.
+ */
+const EN_DESCRIPTOR: Record<FlavourKey, string> = {
+  orange: "Orange nectar",
+  peach: "Peach nectar",
+  pineapple: "Pineapple nectar",
+  "red-grape": "Red grape still drink",
+  pear: "Pear nectar",
+  mango: "Mango nectar",
+  "bitter-soda": "Carbonated soft drink",
+  apple: "100% apple juice",
+  "sour-cherry-apple": "Sour cherry and apple nectar",
+};
+export const descriptor = (p: Product, locale: "en" | "bs") => (locale === "bs" ? p.packDescriptor : EN_DESCRIPTOR[p.flavour]);
+
+/** Products per homepage chapter, in display order. */
+export const chapterProducts = {
+  carton: ["red-grape-1l", "peach-1l", "apple-100-1l", "orange-1l", "sour-cherry-apple-1l", "pineapple-1l"],
+  can: ["orange-330ml", "peach-330ml", "pineapple-330ml", "red-grape-330ml", "pear-330ml", "mango-330ml"],
+  junior: ["junior-orange-200ml", "junior-peach-200ml", "junior-red-grape-200ml", "junior-pineapple-200ml"],
+} as const;

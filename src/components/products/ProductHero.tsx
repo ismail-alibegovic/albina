@@ -3,7 +3,7 @@ import { useRef } from "react";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
 import { gsap, useGSAP } from "@/lib/gsap";
-import { displayLines, flavours, type Product } from "@/data/products";
+import { descriptor, displayLines, flavours, type Product } from "@/data/products";
 import { Blob, FlavourArt } from "@/components/illustrations/Fruit";
 import BackToCatalog from "./BackToCatalog";
 
@@ -65,7 +65,7 @@ export default function ProductHero({ product: p }: { product: Product }) {
         <p className="ph-ui mt-4 font-display text-2xl font-bold uppercase md:text-3xl">
           {t(`family.${p.family}`)}, {p.volume}
         </p>
-        <p className="ph-ui text-base font-semibold opacity-85">{p.packDescriptor}</p>
+        <p className="ph-ui text-base font-semibold opacity-85">{descriptor(p, locale)}</p>
       </div>
 
       {/* product */}
