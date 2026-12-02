@@ -60,9 +60,9 @@ export default function MobileMenu({ open, onClose, items }: { open: boolean; on
       className="fixed inset-0 z-[60] flex flex-col overflow-hidden overscroll-contain bg-ink text-cream"
       style={{ visibility: "hidden", clipPath: "circle(0% at 92% 4%)" }}
     >
-      <div className="flex items-center justify-between px-[var(--gutter)] pt-[calc(24px+var(--safe-top))]">
+      <div className="flex items-center justify-between px-[var(--gutter)] pt-[calc(16px+var(--safe-top))]">
         <Logo className="h-8 w-auto" ink="var(--color-cream)" />
-        <button ref={closeBtn} type="button" onClick={onClose} className="font-display text-lg font-bold uppercase tracking-wider" tabIndex={open ? 0 : -1}>
+        <button ref={closeBtn} type="button" onClick={onClose} className="flex h-11 items-center rounded-full bg-cream px-5 font-display text-base font-bold uppercase leading-none tracking-wider text-ink active:scale-95" tabIndex={open ? 0 : -1}>
           {t("close")}
         </button>
       </div>

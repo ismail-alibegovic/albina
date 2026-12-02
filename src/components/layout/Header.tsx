@@ -59,6 +59,7 @@ export default function Header() {
   }, []);
 
   const color = ink === "light" ? "var(--color-cream)" : "var(--color-ink)";
+  const inverse = ink === "light" ? "var(--color-ink)" : "var(--color-cream)";
 
   return (
     <>
@@ -70,9 +71,19 @@ export default function Header() {
       </a>
       <header
         className="fixed inset-x-0 top-0 z-50 transition-[color,padding,transform] duration-500 ease-[var(--ease-out-soft)]"
-        style={{ color, paddingTop: `calc(${compact ? 14 : 24}px + var(--safe-top))`, paddingBottom: 14, transform: hidden && !open ? "translateY(-110%)" : "none" }}
+        style={{ color, paddingTop: `calc(${compact ? 10 : 16}px + var(--safe-top))`, paddingBottom: compact ? 10 : 16, transform: hidden && !open ? "translateY(-110%)" : "none" }}
         onFocusCapture={() => setHidden(false)}
       >
+        {/* Tinted backdrop so the bar stays legible over any section once scrolled (mobile/tablet only). */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 -z-10 border-b backdrop-blur-md transition-opacity duration-500 lg:hidden"
+          style={{
+            opacity: compact ? 1 : 0,
+            background: `color-mix(in srgb, ${inverse} 88%, transparent)`,
+            borderColor: `color-mix(in srgb, ${color} 12%, transparent)`,
+          }}
+        />
         <div className="flex items-center justify-between gap-6 px-[var(--gutter)]">
           <Link href="/" className="block shrink-0" aria-label="Albina — home">
             <Logo className="h-8 w-auto md:h-10" ink={color} title="Albina" />
@@ -87,15 +98,16 @@ export default function Header() {
           </nav>
           <button
             type="button"
-            className="flex items-center gap-3 font-display text-lg font-bold uppercase tracking-wider lg:hidden"
+            className="flex h-11 items-center gap-3 rounded-full py-0 pl-5 pr-4 font-display text-base font-bold uppercase leading-none tracking-wider transition-colors duration-500 active:scale-95 lg:hidden"
+            style={{ background: color, color: inverse }}
             aria-expanded={open}
             aria-controls="mobile-menu"
             onClick={() => setOpen(true)}
           >
             {t("menu")}
-            <span aria-hidden className="flex flex-col gap-[5px]">
-              <span className="block h-[3px] w-7 rounded-full bg-current" />
-              <span className="block h-[3px] w-5 self-end rounded-full bg-current" />
+            <span aria-hidden className="flex flex-col gap-[4px]">
+              <span className="block h-[2.5px] w-5 rounded-full bg-current" />
+              <span className="block h-[2.5px] w-5 rounded-full bg-current" />
             </span>
           </button>
         </div>
